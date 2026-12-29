@@ -1,0 +1,73 @@
+# Classic Adventure Collection
+
+**Draft requirements for review**
+
+Play historical text adventures in a modern browser. A player can open a game on Take a Lantern, type the commands the original game understood, save progress and come back later. Someone who clones this repository can build and play the same collection locally.
+
+## 1. What belongs in the collection
+
+Each entry represents a specific historical edition. Preserve the original program, game data, parser, puzzles and writing as closely as possible. A player should be able to tell which edition they are playing, who made it and what changed for the browser.
+
+New adventures written with [Classic Adventure Kit](https://github.com/twiddlingbits/classic-adventure-kit) or AI Adventure go through the shared Take a Lantern submission catalog. The website can display all of them together. A new TypeScript adaptation and an original program can coexist as clearly labeled editions with separate saves.
+
+## 2. Candidate games
+
+These are candidates for technical and permissions review. Listing a title here makes no claim that distribution is authorized or that the game is already playable.
+
+| Game or family | Edition and approach to evaluate |
+| --- | --- |
+| AW Software | *Ruins at Time's Edge*, *Germany 1942*, *Space Hunt* and *Quest for Fire*. Run the original Z80 instructions with browser support for keyboard, display and storage. |
+| Infocom | Begin with the officially released *Zork I*, *II* and *III* sources. Compile the ZIL source and play it with a browser Z-machine interpreter. Consider other titles individually as permissions allow. |
+| Colossal Cave Adventure | Preserve Will Crowther's original and the Crowther/Woods 350-point game as distinct editions. Evaluate compiling each Fortran source to WebAssembly. |
+| Adventure International | Evaluate the original adventure data with a compatible interpreter for titles such as *Adventureland* and *Pirate Adventure*. Verify the terms for the specific files used. |
+| Additional editions | Consider the 430-point *Adventure* and other games supported by the collection's interpreters. |
+
+Useful starting points include [Microsoft's Zork source release](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/), [Parchment](https://github.com/curiousdannii/parchment), the [Fortran browser port](https://github.com/minhqdao/colossal-cave-wasm), [Open Adventure](https://www.catb.org/~esr/open-adventure/history.html) and the [IF Archive's ScottFree collection](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/).
+
+## 3. Preservation and credits
+
+- Prefer the original source with its original data. Where the surviving work is a compiled program or story file, use that artifact with an appropriate interpreter or emulator and identify it accurately.
+- Keep the source edition intact wherever permitted. Record its origin, revision and checksum. Keep compatibility changes identifiable and explain their effect on play.
+- Adapt keyboard input, screen output and save devices as needed. Preserve meaningful timing, vocabulary, line breaks, clues, scoring, deaths and alternate endings. Record known original bugs. Identify intentional gameplay corrections separately so the player can tell which behavior to expect.
+- Verify distribution and modification terms for each game, interpreter, supporting file, ROM and illustration. Include the required notices and attribution. Keep restricted materials, personal details, private archives and player saves out of public releases.
+- Give every game a short history and credits page with the authors, year, original platform, edition, source links, browser changes and known limitations.
+
+## 4. Playing in the browser
+
+Every published game executes on the player's device. Starting a game downloads the selected edition and the runtime it needs. Playing a move requires no server process, AI call, account or third-party game service. A loaded game must remain playable if the connection drops.
+
+Use one consistent player on Take a Lantern and in the standalone collection. The interface should feel familiar when moving between games while respecting the original interaction.
+
+| Player feature | Expected behavior |
+| --- | --- |
+| Reading | Readable text, consistent spacing and a scrollable history. Preserve fixed-width maps, status lines and screen layouts when they carry information. |
+| Commands | Keyboard and touch entry, command recall and a clear input prompt. Support a single keystroke, a line of text or a timed response when the game asks for it. |
+| Game controls | Resume, save, restore, restart, return to the collection and view credits. Show undo only when it can be performed reliably. Confirm before discarding progress. |
+| Navigation | Give each edition a stable link. Opening the home page always shows the game selection. A player can resume a saved game from its card. |
+| Accessibility | Keep controls usable by keyboard and at narrow widths. Make narrative text and prompts available to assistive technology wherever the runtime exposes them. |
+
+Historical games keep their own parsers. The player passes through lines or keys and displays the resulting text or screen updates. It must handle prompts such as a yes/no question or a request to press Space without assuming every input is a new move.
+
+## 5. Saves and resume
+
+Store progress in the browser, separately for each game and edition. Keep an automatic resume point and allow named saves. Support export and import so players can move a save between devices or keep it before clearing site data. Explain that local saves belong to the current browser and device.
+
+A restored game must resume at the correct prompt with the same inventory, location, timers and game state. Preserve original SAVE and RESTORE commands where available. An emulator may capture the whole machine when that is necessary for faithful resume.
+
+If browser storage is unavailable, saving fails or a file is incompatible, explain the problem and preserve the current game and any existing good save. Never claim that a game was saved when it was not.
+
+## 6. Distribution and verification
+
+The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
+
+Take a Lantern selects a reviewed collection revision and provides its own branding, navigation and hosting. Each game has one authoritative listing in this collection. The site can combine those listings with the community catalog without copying game definitions between repositories.
+
+For each edition, compare the opening, ordinary commands, misunderstood input, win and loss paths, and save and restore against the source game. Exercise both desktop and phone layouts. Record which differences are intentional, which remain unresolved and what has yet to be tested.
+
+For *Ruins at Time's Edge*, use the existing 214 historical replay cases as a reference. Across the four AW Software games, 796 reference cases are available for comparison. Publish only material cleared for public use. The public build must remain independent of the private archive.
+
+## Questions for review
+
+- When an original bug prevents progress, should players choose between historical and corrected editions?
+- Should the player offer an original terminal appearance alongside the standard Take a Lantern presentation?
+- Should players be able to open a compatible game file from their own device without uploading it?
