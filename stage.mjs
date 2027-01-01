@@ -10,5 +10,5 @@ function copy(from,to) {
   console.log(createHash('sha256').update(bytes).digest('hex'),to)
 }
 copy('cpu8086.mjs','runtime/cpu8086.mjs')
-for(const day of ['11','31'])for(const file of ['cave.exe','text.dat','opening.json'])
-  copy(day+'/'+file,'games/march-'+day+'/'+file)
+for(const [day,edition] of [['31','march-31'],['350','woods-350']])for(const file of ['cave.exe','text.dat','opening.json'])
+  copy(day+'/'+file,'games/'+edition+'/'+file)

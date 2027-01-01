@@ -6,10 +6,10 @@ const root=fileURLToPath(new URL('../',import.meta.url))
 const local=resolve(root,'.local/offline')
 mkdirSync(local,{recursive:true})
 const page=readFileSync(new URL('index.html',import.meta.url),'utf8')
-for(const day of ['11','31']){
-  const dir=resolve(root,'packages/colossal-cave-1977/games/march-'+day)
+for(const edition of ['march-31','woods-350']){
+  const dir=resolve(root,'packages/colossal-cave-1977/games/',edition)
   const listing=JSON.parse(readFileSync(resolve(dir,'listing.json')))
-  if(listing.engine!=='colossal-cave-1977/engine'||listing.entry!=='cave.exe')throw Error('Unexpected edition')
+  if(listing.edition!==edition||listing.engine!=='colossal-cave-1977/engine'||listing.entry!=='cave.exe')throw Error('Unexpected edition')
   const data=Object.fromEntries([listing.entry,'text.dat','opening.json'].map(name=>[name,readFileSync(resolve(dir,name),'base64')]))
   const result=await build({
     absWorkingDir:root,bundle:true,platform:'browser',format:'iife',target:'es2022',write:false,
@@ -17,7 +17,7 @@ for(const day of ['11','31']){
     define:{BUNDLE:JSON.stringify({listing,data})}
   })
   const html=page.replace('/*BUNDLE*/',()=>result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
-  const file=resolve(local,'march-'+day+'.html')
+  const file=resolve(local,edition+'.html')
   writeFileSync(file,html)
   console.log(file,Buffer.byteLength(html),'bytes')
 }

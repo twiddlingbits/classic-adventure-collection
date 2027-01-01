@@ -30,11 +30,11 @@ export function machine(file,text){
   let dos={pos:0,open:false,heap:0x6000,dta:16*psp+128,exited:false}
   const build=createHash('sha256').update(file).update(text).digest('hex')
   const filename=addr=>m.toString('ascii',addr,m.indexOf(0,addr)).toUpperCase()
-  function run(line){
+  function run(line,limit=20_000_000){
     let input=line===undefined?null:Buffer.from(line+'\r\n','ascii')
     let output=''
     const result=()=>({output,exited:dos.exited})
-    for(let steps=0;steps<20_000_000;steps++){
+    for(let steps=0;steps<limit;steps++){
       const ip=16*r.CS+r.IP
       if(m[ip]!==0xcd){
         if(!executeStep(cpu,ctx))throw Error('Unexpected halt')

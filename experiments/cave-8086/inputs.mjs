@@ -1,4 +1,4 @@
-// Public upstream inputs for the two March builds. Keep downloaded bytes out of Git.
+// Public upstream inputs for the Crowther and Crowther/Woods builds. Keep downloaded bytes out of Git.
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 
@@ -10,6 +10,10 @@ export const inputs={
   'adv_crowther.zip':{
     url:'https://www.ifarchive.org/if-archive/games/source/adv_crowther.zip',
     sha256:'6ade62ca647933e64916f5e296051d305a1b8b5c7a2cc9f378e44cf2c64727f8'
+  },
+  'adv350-pdp10.tar.gz':{
+    url:'https://www.ifarchive.org/if-archive/games/source/adv350-pdp10.tar.gz',
+    sha256:'2516489a5ae78627c3f51a2ed2aed91cde7bf831f5d02f769a3a80499ec73c19'
   },
   'watcom.exe':{
     url:'https://github.com/open-watcom/open-watcom-v2/releases/download/2026-12-05-Build/open-watcom-2_0-f77-win-x64.exe',

@@ -23,7 +23,9 @@ function record(text,kind){
   log.scrollTop=log.scrollHeight
 }
 async function play(){
-  const edition={'march-11':'March 11, 1977','march-31':'March 31, 1977'}[listing.edition]
+  const original=listing.edition==='march-31'
+  const edition=original?'Original · March 31, 1977':listing.updated
+  get('authors').textContent=original?'Will Crowther':'Will Crowther and Don Woods'
   document.title=listing.title+' · '+edition
   get('title').textContent=listing.title
   get('edition').textContent=edition
@@ -41,7 +43,7 @@ async function play(){
       record(formatReply(result.parts),'story')
       get('undo').disabled=!controls.canUndo
       get('redo').disabled=!controls.canRedo
-      get('prompt').textContent=view.input.prompt||'Your command'
+      get('prompt').textContent=view.input.kind==='none'?'Game over':view.input.prompt||'Your command'
       line.disabled=view.input.kind==='none'
       get('send').disabled=line.disabled
       try{sessionStorage.setItem(storageKey,JSON.stringify(await active.snapshot()))}

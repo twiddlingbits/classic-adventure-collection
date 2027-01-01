@@ -5,8 +5,8 @@ import {createHostControls} from 'universal-adventure-interface'
 
 const play=game=>openGame('colossal-cave-1977',{game})
 const line=text=>({kind:'line',text})
-for(const day of ['march-11','march-31'])test(day+' restores the question, undo, redo and independent VM',async()=>{
-  const createSession=()=>play(day)
+for(const edition of ['march-31','woods-350'])test(edition+' restores the question, undo, redo and independent VM',async()=>{
+  const createSession=()=>play(edition)
   const s=await createSession()
   const welcome=await s.start()
   assert.match(welcome.parts[0].text,/INSTRUCTIONS/)
@@ -24,7 +24,7 @@ for(const day of ['march-11','march-31'])test(day+' restores the question, undo,
   const fresh=await createSession()
   assert.deepEqual(fresh.restore(save),welcome)
   assert.match(fresh.submit(line('yes')).parts[0].text,/SOMEWHERE NEARBY/)
-  const other=await play(day==='march-11'?'march-31':'march-11')
+  const other=await play(edition==='march-31'?'woods-350':'march-31')
   other.start()
   const before=other.snapshot()
   assert.throws(()=>other.restore(save),/Incompatible/)

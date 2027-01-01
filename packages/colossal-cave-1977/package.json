@@ -1,6 +1,6 @@
 {
   "name":"colossal-cave-1977",
-  "version":"0.1.0-experimental.2",
+  "version":"0.1.0-experimental.3",
   "private":true,
   "type":"module",
   "imports":{"#codec":{"browser":"./browser-codec.mjs","default":"./codec.mjs"}},
@@ -8,6 +8,6 @@
   "uai":{
     "engine":"./engine",
     "extensions":[],
-    "listings":{"march-11":"./games/march-11/listing.json","march-31":"./games/march-31/listing.json"}
+    "listings":{"march-31":"./games/march-31/listing.json","woods-350":"./games/woods-350/listing.json"}
   }
 }

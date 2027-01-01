@@ -2,6 +2,7 @@
   "id": "colossal-cave-1977",
   "edition": "march-31",
   "title": "Colossal Cave Adventure",
+  "description": "Will Crowther’s original, from the March 31, 1977 PDP-10 Fortran source. This edition has no score.",
   "updated": "1977-03-31",
   "engine": "colossal-cave-1977/engine",
   "entry": "cave.exe"

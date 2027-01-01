@@ -18,9 +18,9 @@ These are candidates for technical and permissions review. Listing a title here 
 
 | Game or family | Edition and approach to evaluate |
 | --- | --- |
-| Colossal Cave Adventure · first integration | Use the March 11 and March 31, 1977 Crowther editions as the first UAI acceptance cases. Adapt the existing Fortran-to-8086 experiment, with distinct listings, resources and saves for each build. |
+| Colossal Cave Adventure · original | Offer the March 31, 1977 Will Crowther program, the more recent of the two tested March builds. Credit its PDP-10 Fortran origin and identify the unscored edition. Retain the March 11 study as historical evidence. |
 | Infocom | Begin with the officially released *Zork I*, *II* and *III* sources. Compile the ZIL source and play it with a browser Z-machine interpreter. Consider other titles individually as permissions allow. |
-| Colossal Cave Adventure · later editions | Evaluate the Crowther/Woods 350-point game independently. Verify its source, data and runtime separately. |
+| Colossal Cave Adventure · 350 points | Offer the 1977 expansion by Will Crowther and Don Woods, with its own program, data, credits, listing and saves. Identify the 350-point scoring system on its card. |
 | Adventure International | Evaluate the original adventure data with a compatible interpreter for titles such as *Adventureland* and *Pirate Adventure*. Verify the terms for the specific files used. |
 | Additional editions | Consider the 430-point *Adventure* and other games supported by the collection's interpreters. |
 
@@ -62,7 +62,7 @@ If browser storage is unavailable, saving fails or a file is incompatible, expla
 
 ## 6. Distribution and verification
 
-**Current status.** Both March editions build and pass standalone verification from a clean Windows x64 checkout. The shared terminal and browser still require the private UAI source until its npm release. The following requirements apply to public release.
+**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. The shared terminal and browser still require the private UAI source until its npm release. The following requirements apply to public release.
 
 The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
 
@@ -70,7 +70,7 @@ Take a Lantern selects a reviewed collection revision and provides its own brand
 
 For each edition, compare the opening, ordinary commands, misunderstood input, win and loss paths, and save and restore against the source game. Exercise both desktop and phone layouts. Record which differences are intentional, which remain unresolved and what has yet to be tested.
 
-For each March 1977 edition, validate all 331 message rows and replay the [26-input partial route](experiments/cave-8086/verify.mjs#L17) through the `colossal-cave-1977/engine` export. Compare uninterrupted play with a fresh process at every input. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
+Validate the March 31 program’s 331 message rows. Play the [full 350-point route](docs/colossal-cave/routes/woods-350.txt) to Grandmaster and compare the complete normalized transcript with the native Fortran study. For both editions compare 26 consecutive [fresh-process restores](experiments/cave-8086/verify.mjs) against uninterrupted play. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
 
 Anthony Wood’s early games belong in the separate AW Youth Adventures collection. Keep its packages, listings, regression cases and private materials out of this repository. Both collections can use the same UAI hosts.
 
