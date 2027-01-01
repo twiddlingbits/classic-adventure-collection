@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Colossal Cave Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f0eddd;background:#101c1c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;height:100dvh;padding:clamp(16px,4vw,48px);display:flex;flex-direction:column}
+header{border-bottom:1px solid #496052;padding-bottom:18px}
+aside,nav,form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+aside{justify-content:space-between;color:#bad1bf;font:12px/1.4 monospace;letter-spacing:.13em;text-transform:uppercase}
+h1{font:clamp(28px,6vw,54px)/1.12 Georgia,serif;margin:18px 0 8px;letter-spacing:-.025em}
+nav{margin-top:16px}
+button,input{font:inherit;border-radius:5px}
+button{border:1px solid #60766a;background:transparent;color:#e2ecdf;padding:6px 14px;cursor:pointer;font-size:14px}
+button:disabled{opacity:.42;cursor:auto}
+button:enabled:hover{background:#36544b}
+button:focus-visible,input:focus-visible{outline:2px solid #ffd28b;outline-offset:3px}
+#log{flex:1;overflow:auto;min-height:110px;scrollbar-color:#495e54 transparent;padding:12px 8px 8px 0}
+p{font:clamp(14px,2.1vw,17px)/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.move,label{color:#f2bf81}
+label{width:100%;font-size:14px}
+form{border-top:1px solid #496052;padding-top:15px}
+input{min-width:0;flex:1;padding:10px;background:#1b302d;color:#fff;border:1px solid #60766a}
+#send{padding:11px 20px;background:#f2bf81;color:#172922;font-size:15px;font-weight:600}
+#status{color:#ffa693}small{margin-top:12px;color:#a7bdb0}
+@media(max-height:550px){main{height:auto}#log{height:220px;flex:none}}
+</style></head><body>
+<main>
+<header><aside><span>Will Crowther</span><span id="edition"></span></aside>
+<h1 id="title">Colossal Cave Adventure</h1>
+<nav aria-label="Playthrough controls"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="restart">Restart</button></nav>
+</header>
+<div id="log" role="log" aria-label="Adventure transcript" tabindex="0"></div>
+<div role="alert" id="status"></div>
+<form id="command"><label for="line" id="prompt">Your command</label>
+<input id="line" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="255"><button id="send">Send</button></form>
+<small>Offline edition · Reload to resume in this tab. Closing the tab ends the session.</small>
+</main><script>/*BUNDLE*/</script></body></html>

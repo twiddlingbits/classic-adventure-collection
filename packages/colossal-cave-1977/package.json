@@ -1,0 +1,13 @@
+{
+  "name":"colossal-cave-1977",
+  "version":"0.1.0-experimental.0",
+  "private":true,
+  "type":"module",
+  "imports":{"#codec":{"browser":"./browser-codec.mjs","default":"./codec.mjs"}},
+  "exports":{"./engine":"./engine.mjs"},
+  "uai":{
+    "engine":"./engine",
+    "extensions":[],
+    "listings":{"march-11":"./games/march-11/listing.json","march-31":"./games/march-31/listing.json"}
+  }
+}

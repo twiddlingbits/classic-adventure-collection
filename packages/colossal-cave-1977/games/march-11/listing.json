@@ -1,0 +1,8 @@
+{
+  "id": "colossal-cave-1977",
+  "edition": "march-11",
+  "title": "Colossal Cave Adventure",
+  "updated": "1977-03-11",
+  "engine": "colossal-cave-1977/engine",
+  "entry": "cave.exe"
+}

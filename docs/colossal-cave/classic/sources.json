@@ -1,0 +1,221 @@
+{
+  "repository": "https://github.com/twiddlingbits/ai-adventure-kit",
+  "revision": "5b0ad27b22d87d4160f2c8d3199efa1697151b23",
+  "files": [
+    {
+      "source": "docs/build-plans/03e-colossal-cave/PLAN.md",
+      "path": "build-plans/03e-colossal-cave/PLAN.md",
+      "originalSHA256": "60aee875f79d0682a2da9f1a4bb33e267dda87d2aa49d5bdc132fb4e9243e7dc"
+    },
+    {
+      "source": "docs/build-plans/03e-colossal-cave/RESULTS.md",
+      "path": "build-plans/03e-colossal-cave/RESULTS.md",
+      "originalSHA256": "eb5d6bf09eab23788d1dbd0929dc5ae578809d23f0d285156766ff2905542c6a"
+    },
+    {
+      "source": "docs/build-plans/03e23-classic-rules/PLAN.md",
+      "path": "build-plans/03e23-classic-rules/PLAN.md",
+      "originalSHA256": "27def9c8096f129e6bf246eb970b158aaad409ef59814e4e36d73630ef0018a6"
+    },
+    {
+      "source": "docs/build-plans/03e23-classic-rules/RESULTS.md",
+      "path": "build-plans/03e23-classic-rules/RESULTS.md",
+      "originalSHA256": "7c064d78d77b86eb1986b831ae88b2ba34bbe3aab89c4dea594c3e29e4a1bd01"
+    },
+    {
+      "source": "docs/build-plans/03e24-roaming/PLAN.md",
+      "path": "build-plans/03e24-roaming/PLAN.md",
+      "originalSHA256": "54709ca305202e9548b34642160d264ef702cb7efc83fdcd929c0c4a108745d9"
+    },
+    {
+      "source": "docs/build-plans/03e24-roaming/RESULTS.md",
+      "path": "build-plans/03e24-roaming/RESULTS.md",
+      "originalSHA256": "be2e9fd08490aa63672f4b3ae031d20b9c51fdec0ed0668f5aed634e9536ad94"
+    },
+    {
+      "source": "docs/build-plans/03e25-offstage/PLAN.md",
+      "path": "build-plans/03e25-offstage/PLAN.md",
+      "originalSHA256": "f88e54a46d9b19f47cc7cf317fba75674a2d32d59a967f23080555542d434d6b"
+    },
+    {
+      "source": "docs/build-plans/03e25-offstage/RESULTS.md",
+      "path": "build-plans/03e25-offstage/RESULTS.md",
+      "originalSHA256": "5c58d2438552620f2f2786f886a2ee5a533218907131855e483f2c7b091e37f2"
+    },
+    {
+      "source": "docs/build-plans/03e26-resolved/PLAN.md",
+      "path": "build-plans/03e26-resolved/PLAN.md",
+      "originalSHA256": "be7b677f845ce1dd23cb78d59c2c59dfd9bf09e67e313c6a7c9be7ef4c0cd016"
+    },
+    {
+      "source": "docs/build-plans/03e26-resolved/RESULTS.md",
+      "path": "build-plans/03e26-resolved/RESULTS.md",
+      "originalSHA256": "446aee956d7fa882bd847e3089c95de076e5557a4d7378dd0b7192c8d4b878f6"
+    },
+    {
+      "source": "docs/build-plans/03e27-visibility/PLAN.md",
+      "path": "build-plans/03e27-visibility/PLAN.md",
+      "originalSHA256": "e28e2ae345d6f3a1f8a700e7ea6ed540403f45563d4a8c4069a7378ad9730290"
+    },
+    {
+      "source": "docs/build-plans/03e27-visibility/RESULTS.md",
+      "path": "build-plans/03e27-visibility/RESULTS.md",
+      "originalSHA256": "35251aedc4b6a51dcb06913f11017c018dd27539911355513756e6b64eb2b569"
+    },
+    {
+      "source": "docs/build-plans/03e28-encounters/PLAN.md",
+      "path": "build-plans/03e28-encounters/PLAN.md",
+      "originalSHA256": "bb28be38c9077778dc94fbc87b89c4107f0be0a23b760b2be2bdfc5285d4a3e9"
+    },
+    {
+      "source": "docs/build-plans/03e28-encounters/RESULTS.md",
+      "path": "build-plans/03e28-encounters/RESULTS.md",
+      "originalSHA256": "58690a2f1e7d2eedf4ba3306ef40eee6426c05845a3b024c904e9b34cc82b2d4"
+    },
+    {
+      "source": "docs/build-plans/03e29-room-transfers/PLAN.md",
+      "path": "build-plans/03e29-room-transfers/PLAN.md",
+      "originalSHA256": "93ff2db9f645ad1f3e4a7f31d5056b440ac80d0bc50e189ae6941e20e3f1cc50"
+    },
+    {
+      "source": "docs/build-plans/03e29-room-transfers/RESULTS.md",
+      "path": "build-plans/03e29-room-transfers/RESULTS.md",
+      "originalSHA256": "0dc648775c187d043827538877792d80006071c2b3c151a587d7c70eae96065f"
+    },
+    {
+      "source": "docs/decisions/048-classic-world.md",
+      "path": "decisions/048-classic-world.md",
+      "originalSHA256": "f24adfc58e647390be203bc373bee5260259cb377fe30242e8c6fdf0e46380d6"
+    },
+    {
+      "source": "docs/decisions/049-classic-roaming.md",
+      "path": "decisions/049-classic-roaming.md",
+      "originalSHA256": "258ec4dd4fc66ebbfdc9ec2d34f94d423fcdb643a108df886c43a0ff7033956d"
+    },
+    {
+      "source": "docs/decisions/050-classic-offstage.md",
+      "path": "decisions/050-classic-offstage.md",
+      "originalSHA256": "b161815c3296b8e85e31b4e0d9710d3c7d0b0f0034ea80ff9d064d01ef390a0b"
+    },
+    {
+      "source": "docs/decisions/051-classic-step-resolution.md",
+      "path": "decisions/051-classic-step-resolution.md",
+      "originalSHA256": "22115f8ac9442eac7c35a31565eb322799967fea444d1206e71044a38122a2c7"
+    },
+    {
+      "source": "docs/decisions/052-classic-visibility.md",
+      "path": "decisions/052-classic-visibility.md",
+      "originalSHA256": "cc3c5df500ca9a16903fa815df32a782073705816816ff38bf91bb4571d6af9d"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/bird-dragon.case.json",
+      "path": "colossal-cave-350/tests/bird-dragon.case.json",
+      "originalSHA256": "c468749deea251548f6ccf0fe5bbe0ecdf908970342fb0f6fd036f9eb7958d1b"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/both-flanks.case.json",
+      "path": "colossal-cave-350/tests/both-flanks.case.json",
+      "originalSHA256": "b8446b11715de351999dd9e28cba452e47a4565a61d2644f6503853508a47d2d"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/chain.case.json",
+      "path": "colossal-cave-350/tests/chain.case.json",
+      "originalSHA256": "fde1cdc9d8c47d34053f66d0e202a5321ff84d1fa2db6cfeae5924d31ef3f623"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/dragon.case.json",
+      "path": "colossal-cave-350/tests/dragon.case.json",
+      "originalSHA256": "5487ae428156bd5c59ff57069c6ac3934ec0b13ce3d722092917aa5dd30c24ec"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/eggs.case.json",
+      "path": "colossal-cave-350/tests/eggs.case.json",
+      "originalSHA256": "8345857eea04553efecd8609c8ceb8685cc20e89bb93d0f595c35d3f25790ac2"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/expedition.case.json",
+      "path": "colossal-cave-350/tests/expedition.case.json",
+      "originalSHA256": "a4274465d2f305ed297501f37f7770bbdf20eac8821d3694a0b7d663486d098e"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/fall.case.json",
+      "path": "colossal-cave-350/tests/fall.case.json",
+      "originalSHA256": "44d0b4ac9cd2e040629a7f4900fa61ac71a2609c44c39d31b405cabde316d2c2"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/grandmaster.case.json",
+      "path": "colossal-cave-350/tests/grandmaster.case.json",
+      "originalSHA256": "30a42d191c14e2b672d4e9ed000c42aef94108bbba5e21c879d108d680650860"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/movement.json",
+      "path": "colossal-cave-350/tests/movement.json",
+      "originalSHA256": "35cef52f52157cba01abe2b3e5b52fe37f4109508e1684bbd3e54eb7ae3b75e5"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/nest.case.json",
+      "path": "colossal-cave-350/tests/nest.case.json",
+      "originalSHA256": "67aa03ee5ca62be2d7532f35f652ca8b394aabb1ba069b23eb248d4d4893c821"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/raid.case.json",
+      "path": "colossal-cave-350/tests/raid.case.json",
+      "originalSHA256": "c7ea762a5e68680ecfb6bde7fde19d4b43a6e90d737cb3d82fa81b7c8aeaa637"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/recapture.case.json",
+      "path": "colossal-cave-350/tests/recapture.case.json",
+      "originalSHA256": "6ced8166a20e9b0d263da917d9996456097299326507739e0ecaf690be07c491"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/refund.case.json",
+      "path": "colossal-cave-350/tests/refund.case.json",
+      "originalSHA256": "2838800b0475ffba47e0a79f920ba0a0cbe5bbe80c8d5314f59c0112c1a93517"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/rug-in-dark.case.json",
+      "path": "colossal-cave-350/tests/rug-in-dark.case.json",
+      "originalSHA256": "b87f70bca0c17f9d2170e8ddce8da138153897bc75736085dad30978fbd5c103"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-350/tests/vase.case.json",
+      "path": "colossal-cave-350/tests/vase.case.json",
+      "originalSHA256": "1be595556d7a4a3b86c0b1e18ead12696f1a20f6e00ea465746ba3cad262dee3"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/bird.case.json",
+      "path": "colossal-cave-original/tests/bird.case.json",
+      "originalSHA256": "f9cf0ba0077b305b000a9b3c84c2af0f1bbfe47f6533680c0b74d7e9bf7c3a41"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/commands.json",
+      "path": "colossal-cave-original/tests/commands.json",
+      "originalSHA256": "84087ef8ea632baa99cbd6b36e4a60fad180d2142b26bf9c0fd5722b44c9d319"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/detours.case.json",
+      "path": "colossal-cave-original/tests/detours.case.json",
+      "originalSHA256": "0c1de4965d4b0762c267fefc86e7a72a212212cc94413dcb09e7f4282072ed07"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/expedition.case.json",
+      "path": "colossal-cave-original/tests/expedition.case.json",
+      "originalSHA256": "e2bd1cde8c8997372d9e46333f3b25ef1193be7260c8dde35438e37ef3b7bd1c"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/locks.case.json",
+      "path": "colossal-cave-original/tests/locks.case.json",
+      "originalSHA256": "018fb3877451e3c4d0b78b3ee41b04580f43fc6f25ce9715514787d162b2b978"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/movement.json",
+      "path": "colossal-cave-original/tests/movement.json",
+      "originalSHA256": "645271d5be4c68829594cbeab3c5a488171966d3bb4931dda5a403f11ae7f324"
+    },
+    {
+      "source": "adventures/classic/catalog/colossal-cave-original/tests/supplies.case.json",
+      "path": "colossal-cave-original/tests/supplies.case.json",
+      "originalSHA256": "ada2211c9715aa1b5118987b2231c5b722946ce435e5d85aa2097be10179f0db"
+    }
+  ]
+}

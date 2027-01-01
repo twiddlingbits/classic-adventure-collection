@@ -1,0 +1,25 @@
+{
+  "name": "classic-adventure-collection",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "colossal-cave-1977": "file:packages/colossal-cave-1977",
+    "universal-adventure-interface": "file:../universal-adventure-interface"
+  },
+  "scripts": {
+    "build:cave": "node experiments/cave-8086/setup.mjs && node stage.mjs",
+    "verify:cave": "node experiments/cave-8086/verify.mjs",
+    "stage": "node stage.mjs",
+    "offline": "node offline/build.mjs",
+    "test:offline": "npm run offline && node offline/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "play": "node play.mjs"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.5.1",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "playwright-core": "^1.66.1"
+  }
+}

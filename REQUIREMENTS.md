@@ -2,13 +2,15 @@
 
 **Draft requirements for review**
 
+See [Colossal Cave research and earlier Classic test results](docs/colossal-cave/README.md).
+
 Play historical text adventures in a modern browser. A player can open a game on Take a Lantern, type the commands the original game understood, save progress and come back later. Someone who clones this repository can build and play the same collection locally.
 
 ## 1. What belongs in the collection
 
 Each entry represents a specific historical edition. Preserve the original program, game data, parser, puzzles and writing as closely as possible. A player should be able to tell which edition they are playing, who made it and what changed for the browser.
 
-New adventures written with [Classic Adventure Kit](https://github.com/twiddlingbits/classic-adventure-kit) or AI Adventure go through the shared Take a Lantern submission catalog. The website can display all of them together. A new TypeScript adaptation and an original program can coexist as clearly labeled editions with separate saves.
+New adventures written with [Classic Adventure Kit](https://github.com/twiddlingbits/classic-adventure-kit) or AI Adventure go through the shared Universal Adventure Catalog. The website can display all of them together. A new TypeScript adaptation and an original program can coexist as clearly labeled editions with separate saves.
 
 ## 2. Candidate games
 
@@ -16,15 +18,17 @@ These are candidates for technical and permissions review. Listing a title here 
 
 | Game or family | Edition and approach to evaluate |
 | --- | --- |
-| AW Software | *Ruins at Time's Edge*, *Germany 1942*, *Space Hunt* and *Quest for Fire*. Run the original Z80 instructions with browser support for keyboard, display and storage. |
+| Colossal Cave Adventure · first integration | Use the March 11 and March 31, 1977 Crowther editions as the first UAI acceptance cases. Adapt the existing Fortran-to-8086 experiment, with distinct listings, resources and saves for each build. |
 | Infocom | Begin with the officially released *Zork I*, *II* and *III* sources. Compile the ZIL source and play it with a browser Z-machine interpreter. Consider other titles individually as permissions allow. |
-| Colossal Cave Adventure | Preserve Will Crowther's original and the Crowther/Woods 350-point game as distinct editions. Evaluate compiling each Fortran source to WebAssembly. |
+| Colossal Cave Adventure · later editions | Evaluate the Crowther/Woods 350-point game independently. Verify its source, data and runtime separately. |
 | Adventure International | Evaluate the original adventure data with a compatible interpreter for titles such as *Adventureland* and *Pirate Adventure*. Verify the terms for the specific files used. |
 | Additional editions | Consider the 430-point *Adventure* and other games supported by the collection's interpreters. |
 
 Useful starting points include [Microsoft's Zork source release](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/), [Parchment](https://github.com/curiousdannii/parchment), the [Fortran browser port](https://github.com/minhqdao/colossal-cave-wasm), [Open Adventure](https://www.catb.org/~esr/open-adventure/history.html) and the [IF Archive's ScottFree collection](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/).
 
 ## 3. Preservation and credits
+
+**Treat all original game, interpreter and emulator repositories as read-only.** Put all ports, updates, compatibility patches, build changes and new tests in this new collection repository. Work on separate copies and retain the original source revision or checksum for comparison.
 
 - Prefer the original source with its original data. Where the surviving work is a compiled program or story file, use that artifact with an appropriate interpreter or emulator and identify it accurately.
 - Keep the source edition intact wherever permitted. Record its origin, revision and checksum. Keep compatibility changes identifiable and explain their effect on play.
@@ -58,13 +62,17 @@ If browser storage is unavailable, saving fails or a file is incompatible, expla
 
 ## 6. Distribution and verification
 
+**Current status.** Both March editions build and pass standalone verification from a clean Windows x64 checkout. The shared terminal and browser still require the private UAI source until its npm release. The following requirements apply to public release.
+
 The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
 
 Take a Lantern selects a reviewed collection revision and provides its own branding, navigation and hosting. Each game has one authoritative listing in this collection. The site can combine those listings with the community catalog without copying game definitions between repositories.
 
 For each edition, compare the opening, ordinary commands, misunderstood input, win and loss paths, and save and restore against the source game. Exercise both desktop and phone layouts. Record which differences are intentional, which remain unresolved and what has yet to be tested.
 
-For *Ruins at Time's Edge*, use the existing 214 historical replay cases as a reference. Across the four AW Software games, 796 reference cases are available for comparison. Publish only material cleared for public use. The public build must remain independent of the private archive.
+For each March 1977 edition, validate all 331 message rows and replay the [26-input partial route](experiments/cave-8086/verify.mjs#L17) through the `colossal-cave-1977/engine` export. Compare uninterrupted play with a fresh process at every input. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
+
+Anthony Wood’s early games belong in the separate AW Youth Adventures collection. Keep its packages, listings, regression cases and private materials out of this repository. Both collections can use the same UAI hosts.
 
 ## Questions for review
 

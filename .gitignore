@@ -1,0 +1,7 @@
+node_modules/
+*.tgz
+packages/colossal-cave-1977/runtime/
+packages/colossal-cave-1977/games/*/cave.exe
+packages/colossal-cave-1977/games/*/text.dat
+packages/colossal-cave-1977/games/*/opening.json
+.local/
