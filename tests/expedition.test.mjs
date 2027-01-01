@@ -10,11 +10,13 @@ for(const game of ['march-11','march-31']){
   test(game+' restores the one-byte Watcom PAUSE reached on the older expedition',async()=>{
     const s=await open()
     s.start()
+    assert.equal(s.getPlayerView().presentation,'transcript')
     const steps=route('reference')
     assert.equal(steps.length,66)
     for(const line of steps.slice(0,50))submit(s,line)
     assert.match(submit(s,steps[50]),/GAMES OVER/)
     assert.equal(s.getPlayerView().input.kind,'key')
+    assert.equal(s.getPlayerView().presentation,'transcript')
     const restored=await open()
     restored.restore(JSON.parse(JSON.stringify(s.snapshot())))
     assert.deepEqual(restored.getPlayerView(),s.getPlayerView())

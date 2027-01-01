@@ -1,7 +1,7 @@
 import {machine} from './dos.mjs'
 
 export const engine={
-  id:'colossal-cave-1977',apiVersion:1,version:'0.1.0-experimental.0',
+  id:'colossal-cave-1977',apiVersion:1,version:'0.1.0-experimental.1',
   async createSession(source){
     const [program,text,opening]=await Promise.all([source.entry,'text.dat','opening.json'].map(name=>source.read(name)))
     const {save,welcome}=JSON.parse(new TextDecoder().decode(opening))
@@ -33,7 +33,7 @@ export function createCave(program,text,save,welcome,title='Colossal Cave Advent
       if(screen!=='ready')throw Error('Already started')
       return present(welcome)
     },
-    getPlayerView(){return {screen,title,input:request()}},
+    getPlayerView(){return {screen,title,presentation:'transcript',input:request()}},
     submit(input){
       if(screen!=='play'||input.kind!==request().kind)throw Error('Unexpected input for the current prompt')
       const value=input.kind==='key'?(input.key==='Enter'?'\r':input.key):input.text
