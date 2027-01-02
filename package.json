@@ -1,5 +1,6 @@
 {
   "name": "original-adventure-collection",
+  "version": "0.1.0-experimental.8",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -12,7 +13,7 @@
     "stage": "node colossal-cave/stage.mjs",
     "build:browser": "node colossal-cave/offline/build-engine.mjs",
     "pack:game": "npm run release:prepare",
-    "release:prepare": "npm run stage && npm run build:browser && npm run verify:cave && node --test colossal-cave/tests/portable.test.mjs && node colossal-cave/package-release.mjs",
+    "release:prepare": "npm run stage && npm run build:browser && npm run verify:cave && node --test colossal-cave/tests/portable.test.mjs publisher/prepare.test.mjs && node publisher/prepare.mjs",
     "release": "uai release",
     "offline": "node colossal-cave/offline/build.mjs",
     "test:offline": "npm run offline && node colossal-cave/offline/check.mjs",
@@ -23,8 +24,8 @@
   },
   "uaiRelease": {
     "github": "twiddlingbits/original-adventure-collection",
-    "packageDir": "colossal-cave/package",
-    "tagPrefix": "colossal-cave-1977-v",
+    "packageDir": "dist/package",
+    "tagPrefix": "v",
     "notices": ["THIRD-PARTY-NOTICES.txt"]
   },
   "devDependencies": {

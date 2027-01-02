@@ -66,11 +66,15 @@ If browser storage is unavailable, saving fails or a file is incompatible, expla
 
 ## 6. Distribution and verification
 
-**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. Local player development uses a sibling UAI checkout. Release preparation must work independently with the verified local Cave build and installed build dependencies.
+**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. Local player development uses a sibling UAI checkout. Release preparation must work independently with the verified local Cave build, the reviewed operator-supplied ScottFree package and installed build dependencies.
 
 The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
 
-Run [release preparation](README.md#prepare-a-colossal-cave-release) from the repository root. Stage only the two Cave editions and their shared engine. Exclude other families, compiler tools, archives, research files and saves. Keep the release archive under `dist/` and verify it with the UAI CLI before creating a draft. A GitHub draft must target the exact reviewed, pushed commit. Publish manually after checking the archive, SHA-256 checksum and [notices](THIRD-PARTY-NOTICES.txt).
+Run [collection preparation](README.md#prepare-the-collection-for-local-review) from the repository root. Build one `original-adventure-collection` archive with default and browser exports for `./cave` and `./scott-free`. Include the two Cave editions and all supplied ScottFree listings. Preserve selectors, identities, dates and original game bytes. Reject collisions, unexpected paths, changed interpreter bytes and missing corresponding source or notices. Treat the supplied game files as data. Omit unlisted games, unrelated scripts, toolchains, research files and saves.
+
+Verify each edition’s opening, first command and checkpoint transfers in both directions. Keep the staged package, archive, operator inputs and review files outside Git. Anthony Wood, the repository owner, approved the inclusion of the two reviewed Cave builds and the 1997 Scott Adams Collection 2.2 text conversions. This records a distribution decision. The original copyright and license terms remain in effect. Preserve the [Scott Adams credits and shareware notice](research/scott-adams/README.md#the-1997-shareware-release), ScottFree’s GPL, matching source, build instructions and notices, and the [Cave credits](THIRD-PARTY-NOTICES.txt). Review any additional data separately.
+
+Preparation is local by default. Review the complete archive and SHA-256 checksums before requesting a GitHub draft for the exact pushed commit. Publication is a separate manual step.
 
 Take a Lantern selects a reviewed collection revision and provides its own branding, navigation and hosting. Each game has one authoritative listing in this collection. The site can combine those listings with the community catalog without copying game definitions between repositories.
 

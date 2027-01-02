@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {dirname,join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
+import {dat} from '../scott-adams/oracle/relay.mjs'
+import {assemble,operatorInput} from './prepare.mjs'
+
+// Use only the supplied engine component and the project's original diagnostic game.
+test('assemble a reviewed ScottFree package without running its scripts',t=>{
+  const input=operatorInput()
+  const tmp=mkdtempSync(join(tmpdir(),'collection-test-'))
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}))
+  const pkg=JSON.parse(readFileSync(join(input,'package.json')))
+  const candidate=assemble(input)
+  for(const path of candidate.keys()){
+    if(!path.startsWith('scott-free/')||path.startsWith('scott-free/games/')||path.endsWith('/bind-engine.mjs'))continue
+    const file=path.slice('scott-free/'.length)
+    mkdirSync(dirname(join(tmp,file)),{recursive:true})
+    copyFileSync(join(input,file),join(tmp,file))
+  }
+  const launch='games/relay/listing.json'
+  pkg.scripts={prepare:'exit 1'}
+  pkg.uai.listings={relay:'./'+launch}
+  const listing={id:'relay-hut',edition:'test',title:'Relay Hut',updated:'2027',
+    entry:'relay.dat',engine:'scott-free/engine',requires:[]}
+  const set=(path,data)=>writeFileSync(join(tmp,path),JSON.stringify(data))
+  mkdirSync(join(tmp,'games/relay'),{recursive:true})
+  set('package.json',pkg)
+  set(launch,listing)
+  writeFileSync(join(tmp,'games/relay/relay.dat'),dat)
+  writeFileSync(join(tmp,'games/relay/notes.txt'),'Private draft')
+  writeFileSync(join(tmp,'games/relay/extra.dat'),'Unlisted')
+  const result=assemble(tmp)
+  const combined=JSON.parse(result.get('package.json'))
+  assert.deepEqual(Object.keys(combined.uai.listings),['march-31','woods-350','relay'])
+  assert.equal(combined.scripts,undefined)
+  assert.deepEqual(JSON.parse(result.get('scott-free/'+launch)),{...listing,engine:combined.name+'/scott-free'})
+  assert.equal(result.get('scott-free/games/relay/relay.dat').toString(),dat)
+  assert.ok(!result.has('scott-free/games/relay/notes.txt')&&!result.has('scott-free/games/relay/extra.dat'))
+  for(const entry of ['../other.dat','other.mjs','CON.dat']){
+    set(launch,{...listing,entry})
+    assert.throws(()=>assemble(tmp),/DAT basename/)
+  }
+  set(launch,listing)
+  set('package.json',{...pkg,uai:{listings:{'march-31':'./'+launch}}})
+  assert.throws(()=>assemble(tmp),/duplicate selector/)
+  set('package.json',pkg)
+  writeFileSync(join(tmp,'browser/engine.mjs'),'\n// modified',{flag:'a'})
+  assert.throws(()=>assemble(tmp),/Unreviewed ScottFree/)
+})

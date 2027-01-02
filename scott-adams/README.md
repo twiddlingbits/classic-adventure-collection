@@ -4,7 +4,11 @@ The [ScottFree WebAssembly player](wasm/README.md) runs reviewed text DAT files 
 
 ## Package and play locally
 
-Use the [engine package guide](pack/README.md) for Node and browser builds. The [local preview helper](preview-project.mjs) checks the archive digest and prepares a private project under .local from separately supplied DAT files. Its command is `node scott-adams/preview-project.mjs <data-directory> <engine-tgz> <sha256>`. Keep the generated directory out of releases.
+Use the [engine package guide](pack/README.md) for Node and browser builds. The [local preview helper](preview-project.mjs) checks the archive digest and prepares a private project under .local from separately supplied DAT files. Its command is `node scott-adams/preview-project.mjs <data-directory> <engine-tgz> <sha256>`. Keep the generated directory outside Git.
+
+For [combined local review](../README.md#prepare-the-collection-for-local-review), point `UAI_SCOTTFREE_PACKAGE` at the generated project’s `node_modules/scott-free` directory. The publisher reads each `uai.listings` key from that package. A selector such as `adv01` resolves to `./games/adv01/listing.json`. Put the DAT named by `entry` in the same folder. The name must be a simple filename ending in `.dat`. An optional `cover.webp` goes beside it. Supply accurate IDs, edition names, titles and dates. Keep the standalone input’s `scott-free/engine` identifier. The collection writes `original-adventure-collection/scott-free` into its own listings.
+
+Keep the reviewed [engine build](pack/README.md), corresponding source, GPL and notices together. When the interpreter changes, review the [publisher’s pinned files](../publisher/prepare.mjs) before updating their digest. The digest covers each sorted relative path, byte length and contents. It excludes the variable game listings and data. A successful local build grants no redistribution rights.
 
 ## Run the tests
 

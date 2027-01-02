@@ -1,6 +1,6 @@
 # Original Adventure Collection
 
-The collection currently runs two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI). Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
+The collection combines ScottFree adventures supplied by the operator with two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI). Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
 
 | Directory | Purpose |
 | --- | --- |
@@ -25,24 +25,28 @@ npm run verify:cave
 
 The first command downloads about 102 MB on a cold build. It checks the compiler, CPU module and both PDP-10 archives against [pinned hashes](colossal-cave/cave-8086/inputs.mjs), builds the original and the 350-point expansion and stages them locally. Later builds reuse verified files in `.local/cave-8086/` and work offline. The second command compares 26 fresh-process restores per edition, checks the original’s 331 messages and verifies the expansion’s full 350/350 transcript against a [native Fortran reference](colossal-cave/woods-350/README.md). See [sources and dependencies](colossal-cave/cave-8086/README.md#rebuild-locally).
 
-## Prepare a Colossal Cave release
+## Prepare the collection for local review
 
-Use Node.js 24 and npm 11. The reviewed builds used npm 11.16.0. Run `npm run build:cave` first on Windows x64 to populate the local build directory. Refresh it when the pinned inputs or Fortran build steps change. Then run these commands from the repository root.
+Build the two Cave editions as described above. Use Node.js 24, npm 11 and a reviewed local ScottFree package with its own game listings. See [preparing the ScottFree input](scott-adams/README.md#package-and-play-locally). Keep the input package and game files outside Git.
 
-```sh
+```powershell
 npm ci --ignore-scripts
+$env:UAI_SCOTTFREE_PACKAGE = 'C:\path\to\review\node_modules\scott-free'
 npm run release:prepare
 ```
 
-Preparation works offline with the build outputs and dependencies in place. It stages both editions, rebuilds the browser engine, repeats the standalone checks and tests checkpoint transfers between Node.js and browser builds. It writes `dist/colossal-cave-1977-<version>.tgz` from the [Cave package](colossal-cave/package/package.json). Only the [17 approved runtime files](research/colossal-cave/distribution.md#node-and-browser-builds) enter the archive. The checks stop if a different archive already occupies that filename.
+The environment variable points to the unpacked package directory. For repeated builds, put its absolute path on one line in the ignored file `.local/scott-free-package.path`, or supply the package under `.local/scott-free-package/`. The environment variable takes precedence. Preparation stops if the required inputs are missing.
 
-For a new release, update the version in the Cave package and engine, refresh the root lockfile and review the [component notices](THIRD-PARTY-NOTICES.txt). Commit the reviewed source changes. Install the UAI CLI through npm on your PATH and start from a clean checkout.
+The [collection packer](publisher/prepare.mjs) stages one `original-adventure-collection` package in `dist/package/` and creates `dist/original-adventure-collection-<version>.tgz`. It uses the verified local Cave builds and the supplied ScottFree package offline. If the inputs change, move the previous review aside before rebuilding. It never overwrites a different archive for the same version.
 
-```sh
-npm run release
-```
+| Export | Game selectors | Files for each game |
+| --- | --- | --- |
+| `original-adventure-collection/cave` | `march-31`, `woods-350` | Listing, cover, `cave.exe`, `text.dat`, `opening.json` |
+| `original-adventure-collection/scott-free` | Every key in the supplied package’s `uai.listings` | Listing, the named DAT file and an optional `cover.webp` |
 
-UAI runs the preparation checks, verifies the package and both listings and writes checksums and catalog information to `dist/`. Review the local files. After pushing that exact commit, run `npm run release -- --draft` to create a GitHub draft tagged `colossal-cave-1977-v<version>`. Check the archive, notices and checksums in [Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) before manually publishing. The [catalog](https://github.com/twiddlingbits/universal-adventure-catalog/blob/main/docs/publishing.md) tracks the latest published release of this package. Check the resolved tag, archive and checksum against your reviewed download. All entries in `uai.listings` are included. Take a Lantern approves executable changes separately.
+The collection keeps each game’s selector, ID, edition, date and entry filename. Use the new export IDs for host approvals. A host that stores journeys by export may need to map earlier keys. The packer checks the reviewed ScottFree engine, source and notices together, then exercises each edition with the Node.js and browser engines. See [runtime and rebuild instructions](publisher/README.md).
+
+From a clean commit with the UAI CLI installed through npm, run `npm run release` for the local archive, listing review and checksums. Check the output against the [distribution requirements](REQUIREMENTS.md#6-distribution-and-verification). After approval, push the exact reviewed commit to the default branch. Only then use `npm run release -- --draft` to create a draft tagged `v<version>`. Review the files and notices in [GitHub Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) and publish manually. The [catalog](https://github.com/twiddlingbits/universal-adventure-catalog/blob/main/docs/publishing.md) follows the latest published release. Check the resolved tag, checksum and full listing set. Take a Lantern approves executable changes separately.
 
 ## Local Colossal Cave playtest
 
