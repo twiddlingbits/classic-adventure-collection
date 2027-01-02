@@ -76,7 +76,7 @@ For each edition, compare the opening, ordinary commands, misunderstood input, w
 
 Validate the March 31 program’s 331 message rows. Play the [full 350-point route](research/colossal-cave/routes/woods-350.txt) to Grandmaster and compare the complete normalized transcript with the native Fortran study. For both editions compare 26 consecutive [fresh-process restores](colossal-cave/cave-8086/verify.mjs) against uninterrupted play. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
 
-Anthony Wood’s early games belong in the separate AW Youth Adventures collection. Keep its packages, listings, regression cases and private materials out of this repository. Both collections can use the same UAI hosts.
+Anthony Wood’s early games belong in [UAI Ports for AW Early Adventures](https://github.com/twiddlingbits/uai-ports-aw-early-adventures). Keep their ports, listings and regression cases there. Both collections can use the same UAI hosts.
 
 ## Questions for review
 
