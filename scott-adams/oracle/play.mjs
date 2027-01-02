@@ -1,4 +1,4 @@
-import {engine} from '../comparison.mjs'
+import {engine} from './reference-session.mjs'
 import {dat} from './relay.mjs'
 import {routes} from './routes.mjs'
 

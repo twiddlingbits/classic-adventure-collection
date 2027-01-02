@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {createHostControls} from 'universal-adventure-interface'
-import {createSession} from './comparison.mjs'
-import {fixture} from './signal-data.mjs'
+import {createSession} from './reference-session.mjs'
+import {fixture} from '../signal-data.mjs'
 
 test('UAI Undo and Redo restore Signal Loom locations', async () => {
   const bytes = fixture()

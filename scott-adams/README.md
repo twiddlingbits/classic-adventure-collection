@@ -16,7 +16,7 @@ Keep the reviewed [engine build](pack/README.md), corresponding source, GPL and 
 
 Use Node 24 and run `npm ci --ignore-scripts` from the repository root to install the UAI player library and test dependencies from npm. From the collection root, run `npm run test:scott` with Chrome installed.
 
-- [The engine](engine.mjs) accepts the compiled ScottFree module. The [DAT loader](dat.mjs) checks the data before the C interpreter runs. The earlier [JavaScript machine](machine.mjs) and [session](comparison.mjs) remain for independent comparisons.
+- [The engine](engine.mjs) accepts the compiled ScottFree module. The [DAT loader](dat.mjs) checks the data before the C interpreter runs. The earlier [JavaScript machine](machine.mjs) and [session](oracle/reference-session.mjs) remain for independent comparisons.
 - [Relay Hut](oracle/README.md) checks rule behavior against a separately compiled ScottFree 1.14 reference. It exercises seven routes and restores between Node and Chrome. The [WebAssembly player](wasm/README.md) runs the same fixture through UAI with a browser-local connection and a Node server.
 - [Signal Loom](signal-data.mjs) isolates individual rules, including packed instructions, synonyms and room movement. The optional third-party comparison below uses this same data.
 
@@ -29,7 +29,7 @@ Use the [collection setup](../README.md#local-colossal-cave-playtest) with Node 
 From the repository root, pass the directory containing `parser.ts`, `vm.ts`, `types.ts` and `actions.ts`.
 
 ```sh
-node scott-adams/compare.mjs /path/to/src/engine
+node scott-adams/oracle/check-external.mjs /path/to/src/engine
 ```
 
 The runner checks the reviewed hashes before bundling in memory. It runs the same UAI walkthrough in Node and Chrome and transfers checkpoints both ways. No remote game requests are made. The output includes 13 probes, automatic actions and malformed input. Agreement across runtimes can include identical interpreter bugs.

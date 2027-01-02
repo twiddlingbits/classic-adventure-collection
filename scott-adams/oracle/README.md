@@ -1,5 +1,7 @@
 # Relay Hut reference tests
 
+The [reference session](reference-session.mjs) runs our JavaScript comparison model. The optional [external engine check](check-external.mjs) runs the Signal Loom fixture against a separately reviewed implementation. Neither is the ScottFree player used in released games.
+
 [Relay Hut](relay.mjs) is an original three-room diagnostic for the ScottFree text DAT format. It contains no historical game data. [The routes](routes.mjs) record the input, ordered message labels and selected text checks for **82 commands in seven fresh sessions**. The reference is Alan Cox's [ScottFree 1.14](https://www.ifarchive.org/indexes/if-archive/scott-adams/interpreters/scottfree/) with its default options.
 
 ## Test the collection engine

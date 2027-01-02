@@ -1,11 +1,12 @@
 # Original Adventure Collection
 
-The collection combines ScottFree adventures supplied by the operator with two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI). Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
+Play 17 Scott Adams adventures and one sampler with ScottFree, or choose between two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI). Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
 
 | Directory | Purpose |
 | --- | --- |
 | [colossal-cave](colossal-cave/) | Playable editions, build tools, offline player and regression tests |
 | [scott-adams](scott-adams/) | ScottFree WebAssembly player, TRS-80 screen adapter and interpreter checks |
+| [publisher](publisher/) | Builds one game package with both engines, their listings and credits |
 | [research](research/README.md) | Edition history, sources, walkthroughs and [Scott Adams interpreter research](research/scott-adams/README.md) |
 
 The next planned family is Infocom. The [Z-machine notes](research/z-machine.md) cover the available interpreters.

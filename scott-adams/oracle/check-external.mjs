@@ -21,7 +21,7 @@ for (const [name,hash] of Object.entries(hashes)){
   files.set(name,source)
 }
 const result=await build({
-  entryPoints:[resolve(import.meta.dirname,'signal-loom.mjs')],
+  entryPoints:[resolve(import.meta.dirname,'../signal-loom.mjs')],
   bundle:true,format:'esm',platform:'browser',write:false,
   plugins:[{name:'reviewed-inputs',setup(builder){
     builder.onResolve({filter:/^\.\/(actions|vm|types|parser)$/},({path})=>({path:path.slice(2),namespace:'engine'}))

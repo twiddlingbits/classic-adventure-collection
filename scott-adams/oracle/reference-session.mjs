@@ -1,5 +1,5 @@
-import {parseDat} from './dat.mjs'
-import {initialState,scene,begin,command} from './machine.mjs'
+import {parseDat} from '../dat.mjs'
+import {initialState,scene,begin,command} from '../machine.mjs'
 
 const integer=(x,max=Number.MAX_SAFE_INTEGER,min=0)=>Number.isSafeInteger(x)&&x>=min&&x<=max
 const vector=(xs,n,valid)=>Array.isArray(xs)&&xs.length===n&&Array.from(xs).every(valid)

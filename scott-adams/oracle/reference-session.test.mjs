@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fixture} from './signal-data.mjs'
-import {createSession} from './comparison.mjs'
-import {initialState,command} from './machine.mjs'
-import {parseDat} from './dat.mjs'
+import {fixture} from '../signal-data.mjs'
+import {createSession} from './reference-session.mjs'
+import {initialState,command} from '../machine.mjs'
+import {parseDat} from '../dat.mjs'
 
 async function open(bytes=fixture(),edition='lab'){
   const session=await createSession({entry:'fixture.dat',listing:{id:'signal',title:'Signal Loom',edition},read:async()=>bytes},{seed:99})

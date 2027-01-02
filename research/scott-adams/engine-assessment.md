@@ -52,7 +52,7 @@ Use the [collection setup](../../README.md) with Node 24 and Chrome. Run these c
 ```sh
 node --test scott-adams/dat.test.mjs scott-adams/oracle/oracle.test.mjs
 node scott-adams/oracle/chrome.mjs
-node scott-adams/compare.mjs /path/to/reviewed/src/engine
+node scott-adams/oracle/check-external.mjs /path/to/reviewed/src/engine
 ```
 
 Only the last command requires the separately obtained MIT candidate. The [reference instructions](../../scott-adams/oracle/README.md) describe how to repeat the original C comparison. For the additional random check, use the Signal Loom fixture with rows `[[50, [], 1], [1357, [], 2]]`, seed 7 and repeated `READ DIAL` commands. Before each command serialize the snapshot to JSON, restore it in a new session created with seed 987 and compare the full reply and next snapshot with uninterrupted play.
