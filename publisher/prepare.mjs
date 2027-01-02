@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,realpathSync,
   renameSync,rmSync,writeFileSync} from 'node:fs'
 import {dirname,join,resolve,sep} from 'node:path'
+import {addInfocom} from '../infocom/build.mjs'
 import {bindEngine} from './bind-engine.mjs'
 import {verifySessions} from './check.mjs'
 
@@ -118,12 +119,15 @@ export function assemble(directory){
       for(const item of resources)add(family+'/'+folder+item,file(root,folder+item,/\.dat$/i.test(item)&&!cave?65536:4*1024*1024))
     }
   }
+  addInfocom({add,listings,exports,seen})
   add('THIRD-PARTY-NOTICES.txt',file(repo,'THIRD-PARTY-NOTICES.txt'))
   add('scott-free/source/bind-engine.mjs',file(repo,'publisher/bind-engine.mjs'))
   add('README.md',file(repo,'publisher/README.md'))
   const imports={'#codec':{browser:'./cave/browser-codec.mjs',default:'./cave/codec.mjs'}}
-  const engines={'./cave':{displayName:'Colossal Cave 8086'},'./scott-free':{displayName:'ScottFree'}}
-  add('package.json',json({name,version,private:true,type:'module',imports,exports,uai:{listings,engines}}))
+  const engines={'./cave':{displayName:'Colossal Cave 8086'},'./scott-free':{displayName:'ScottFree'},
+    './z-machine':{displayName:'Z-machine'}}
+  add('package.json',json({name,version,private:true,type:'module',imports,exports,uai:{listings,engines,
+    engine:'./z-machine',extensions:['.z3','.z4','.z5','.z8']}}))
   return result
 }
 

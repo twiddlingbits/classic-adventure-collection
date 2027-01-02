@@ -1,25 +1,27 @@
 # Original Adventure Collection
 
-Play 17 Scott Adams adventures and one sampler with ScottFree, or choose between two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI). Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
+Play the [Zork trilogy](infocom/README.md), 17 Scott Adams adventures and one sampler, and two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI).
 
 | Directory | Purpose |
 | --- | --- |
 | [colossal-cave](colossal-cave/) | Playable editions, build tools, offline player and regression tests |
 | [scott-adams](scott-adams/) | ScottFree WebAssembly player, TRS-80 screen adapter and interpreter checks |
-| [publisher](publisher/) | Builds one game package with both engines, their listings and credits |
+| [infocom](infocom/) | Z-machine adapter, local browser player and interpreter comparisons |
+| [publisher](publisher/) | Builds one game package with all three engines, their listings and credits |
 | [research](research/README.md) | Edition history, sources, walkthroughs and [Scott Adams interpreter research](research/scott-adams/README.md) |
 
-The next planned family is Infocom. The [Z-machine notes](research/z-machine.md) cover the available interpreters.
+With Node.js 24 or newer, run `npm ci --ignore-scripts` and then `node play.mjs zork1 --ansi`. Substitute `zork2` or `zork3`, or use `--web` for a browser. The [Z-machine notes](research/z-machine.md) explain the design and compatibility checks.
 
-Each engine declares its display name once in the released package's `uai.engines` object, keyed by the exact export (`./cave` or `./scott-free`). Readers can display these names without loading an interpreter.
+Each engine declares its display name once in the package's `uai.engines` object, keyed by the exact export (`./cave`, `./scott-free` or `./z-machine`). Readers can display these names without loading an interpreter.
 
 ## Sources and credits
 
+- **Infocom.** [Zork I, II and III](research/infocom/sources/README.md) run from the compiled stories in the MIT-licensed releases. Christopher Schweda wrote the [Z-machine interpreter](https://github.com/cschweda/frotzlens/tree/main/packages/zmachine).
 - **Colossal Cave Adventure.** [Will Crowther’s 1977 Fortran and the 350-point expansion with Don Woods](research/colossal-cave/sources/README.md) come from the [Interactive Fiction Archive](https://www.ifarchive.org/indexes/if-archive/games/source/).
 - **Scott Adams and Adventure International.** [The 18 game databases](research/scott-adams/sources/README.md) come from Paul David Doherty’s [1997 conversions](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/).
 - **ScottFree.** The [original ScottFree 1.14 source](research/scott-adams/sources/README.md#scottfree-114) by Alan Cox comes from [Debian’s upstream archive](https://deb.debian.org/debian/pool/main/s/scottfree/). Our [WebAssembly build and curses adapter](scott-adams/wasm/README.md) work on a separate copy.
 
-Both source directories include per-file SHA-256 checksums. See the [research index](research/README.md) for edition history, comparisons and source notices.
+The source directories include per-file SHA-256 checksums. See the [research index](research/README.md) for edition history, comparisons and source notices.
 
 ## Edition dates
 
@@ -54,6 +56,7 @@ The [collection packer](publisher/prepare.mjs) stages one `original-adventure-co
 
 | Export | Game selectors | Files for each game |
 | --- | --- | --- |
+| `original-adventure-collection/z-machine` | `zork1`, `zork2`, `zork3` | Listing, cover and the exact reviewed `.z3` story |
 | `original-adventure-collection/cave` | `march-31`, `woods-350` | Listing, cover, `cave.exe`, `text.dat`, `opening.json` |
 | `original-adventure-collection/scott-free` | Every key in the supplied package’s `uai.listings` | Listing, the named DAT file and a companion `cover.webp` for the game |
 
@@ -93,6 +96,8 @@ The staging script copies the playable resources and prints checksums. Keep the 
 Both editions use the same newly generated black-and-white illustration of the opening scene. A forest road ends at a small brick building beside a stream. This is modern catalog artwork created for Take a Lantern in 2027. The historical programs and their text are unchanged. Each listing has its own companion `cover.webp`.
 
 ### Collection cover styles
+
+**Infocom scratchboard.** The [three Zork illustrations](infocom/art/) use fine white strokes on dark backgrounds. These are new AI-generated cover illustrations for the collection. The historical story files and their original in-game text are unchanged.
 
 **Cave Fine Engraving:** depict an identifiable location in detailed black-and-white pen and ink, with fine crosshatching and the character of an old exploration journal. Both Cave editions share the opening-scene cover. Example prompt: “Illustrate [verified scene] as a landscape black-ink engraving on light paper, with fine crosshatching and readable focal shapes. No text, logos, UI or invented story details.”
 

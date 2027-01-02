@@ -19,7 +19,7 @@ These are candidates for technical and permissions review. Listing a title here 
 | Game or family | Edition and approach to evaluate |
 | --- | --- |
 | Colossal Cave Adventure · original | Offer the March 31, 1977 Will Crowther program, the more recent of the two tested March builds. Credit its PDP-10 Fortran origin and identify the unscored edition. Retain the March 11 study as historical evidence. |
-| Infocom | Begin with the officially released *Zork I*, *II* and *III* sources. Compile the ZIL source and play it with a browser Z-machine interpreter. Consider other titles individually as permissions allow. |
+| Infocom | Preserve the exact compiled V3 files included with the MIT-licensed releases of *Zork I*, *II* and *III*. Run them through a portable Z-machine interpreter. Evaluate other titles individually for compatibility and permission. |
 | Colossal Cave Adventure · 350 points | Offer the 1977 expansion by Will Crowther and Don Woods, with its own program, data, credits, listing and saves. Identify the 350-point scoring system on its card. |
 | [Adventure International](research/scott-adams/README.md) | Evaluate the original adventure data with a compatible interpreter for titles such as *Adventureland* and *Pirate Adventure*. Verify the terms for the specific files used. |
 | Additional editions | Consider the 430-point *Adventure* and other games supported by the collection's interpreters. |
@@ -38,7 +38,7 @@ See the [research index](research/README.md) for sources, interpreter comparison
 
 ## 4. Playing in the browser
 
-Both editions must run in Node.js and directly in a browser. Keep one UAI engine identity, one set of game files and one checkpoint format for each edition. The default export serves the terminal and server. The browser condition selects a standalone module that needs no Node.js services. Leave command input and storage to the host. No move should require a game server after the browser has loaded its resources.
+All editions must run in Node.js and directly in a browser. Keep one UAI engine identity, one set of game files and one checkpoint format for each edition. The default export serves the terminal and server. The browser condition selects a standalone module that needs no Node.js services. Leave command input and storage to the host. No move should require a game server after the browser has loaded its resources.
 
 Run the same public walkthroughs against Node.js and a real browser. Check original prompts, command results, named saves, restore, undo, redo and restart. Verify checkpoint transfers in both directions and keep saves separate by edition.
 
@@ -70,7 +70,7 @@ If browser storage is unavailable, saving fails or a file is incompatible, expla
 
 The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
 
-Run [collection preparation](README.md#prepare-the-collection-for-local-review) from the repository root. Build one `original-adventure-collection` archive with default and browser exports for `./cave` and `./scott-free`. Include the two Cave editions and all supplied ScottFree listings. Preserve selectors, identities, dates and original game bytes. Reject collisions, unexpected paths, changed interpreter bytes and missing corresponding source or notices. Treat the supplied game files as data. Omit unlisted games, unrelated scripts, toolchains, research files and saves.
+Run [collection preparation](README.md#prepare-the-collection-for-local-review) from the repository root. Build one `original-adventure-collection` archive with default and browser exports for `./cave`, `./scott-free` and `./z-machine`. Include the two Cave editions, all supplied ScottFree listings and the reviewed Zork trilogy. Preserve selectors, identities, dates and original game bytes. Reject collisions, unexpected paths, changed interpreter bytes and missing corresponding source or notices. Treat the supplied game files as data. Omit unlisted games, unrelated scripts, toolchains, research files and saves.
 
 Verify each edition’s opening, first command and checkpoint transfers in both directions. Preserve the original Cave Fortran and game data and the 18 ScottFree DAT files under each family’s research directory. Record credits, upstream archive references and per-file SHA-256 checksums. Verify these bytes in CI. Keep the unmodified ScottFree 1.14 source archive with its credits and checksum. Store staged packages, other downloaded archives, compiler files and private notes outside Git. Anthony Wood, the repository owner, approved the inclusion of the two reviewed Cave builds and the 1997 Scott Adams Collection 2.2 text conversions. This records a distribution decision. The original copyright and license terms remain in effect. Preserve the [Scott Adams credits and shareware notice](research/scott-adams/README.md#the-1997-shareware-release), ScottFree’s GPL, matching source, build instructions and notices, and the [Cave credits](THIRD-PARTY-NOTICES.txt). Review any additional data separately.
 
@@ -80,6 +80,8 @@ Take a Lantern selects a reviewed collection revision and provides its own brand
 
 For each edition, compare the opening, ordinary commands, misunderstood input, win and loss paths, and save and restore against the source game. Exercise both desktop and phone layouts. Record which differences are intentional, which remain unresolved and what has yet to be tested.
 
+For [Infocom](research/z-machine.md), verify the story hash, header version, release, serial, length and checksum. Preserve the original parser and distinguish host controls from the story’s own save slot. Include dynamic memory, stack, pending input, windows and random state in edition-bound checkpoints. Test cross-runtime restores, compare transcripts with a second interpreter and retain locally supplied games and promotional files outside the archive.
+
 Validate the March 31 program’s 331 message rows. Play the [full 350-point route](research/colossal-cave/routes/woods-350.txt) to Grandmaster and compare the complete normalized transcript with the native Fortran study. For both editions compare 26 consecutive [fresh-process restores](colossal-cave/cave-8086/verify.mjs) against uninterrupted play. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
 
 Anthony Wood’s early games belong in [AW UAI Early Adventures](https://github.com/twiddlingbits/aw-uai-early-adventures). Keep their ports, listings and regression cases there. Both collections can use the same UAI hosts.
@@ -88,4 +90,4 @@ Anthony Wood’s early games belong in [AW UAI Early Adventures](https://github.
 
 - When an original bug prevents progress, should players choose between historical and corrected editions?
 - Should the player offer an original terminal appearance alongside the standard Take a Lantern presentation?
-- Should players be able to open a compatible game file from their own device without uploading it?
+- Should the browser interface offer a file picker in addition to the Z-machine command-line launcher?

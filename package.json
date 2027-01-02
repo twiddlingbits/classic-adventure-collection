@@ -1,6 +1,6 @@
 {
   "name": "original-adventure-collection",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -12,11 +12,12 @@
     "stage": "node colossal-cave/stage.mjs",
     "build:browser": "node colossal-cave/offline/build-engine.mjs",
     "pack:game": "npm run release:prepare",
-    "release:prepare": "npm run stage && npm run build:browser && npm run verify:cave && node --test colossal-cave/tests/portable.test.mjs publisher/prepare.test.mjs && node publisher/prepare.mjs",
+    "release:prepare": "npm run stage && npm run build:browser && npm run verify:cave && node --test colossal-cave/tests/portable.test.mjs infocom/*.test.mjs publisher/prepare.test.mjs && node publisher/prepare.mjs",
     "release": "uai release",
     "offline": "node colossal-cave/offline/build.mjs",
     "test:offline": "npm run offline && node colossal-cave/offline/check.mjs",
-    "test": "npm run build:browser && node --test colossal-cave/tests/*.test.mjs scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs",
+    "test:infocom": "node --test infocom/*.test.mjs && node infocom/chrome.mjs",
+    "test": "npm run build:browser && node --test infocom/*.test.mjs colossal-cave/tests/*.test.mjs scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs",
     "test:scott": "node --test scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs && node scott-adams/oracle/chrome.mjs",
     "test:scott:wasm": "node scott-adams/wasm/check.mjs",
     "play": "node play.mjs"
@@ -28,11 +29,13 @@
     "notices": ["THIRD-PARTY-NOTICES.txt"]
   },
   "devDependencies": {
+    "@frotzinc/zmachine": "0.2.0",
     "@noble/hashes": "^2.5.1",
     "buffer": "^6.0.3",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
     "playwright-core": "^1.66.1",
+    "quendor": "0.3.0",
     "universal-adventure-interface": "latest"
   }
 }

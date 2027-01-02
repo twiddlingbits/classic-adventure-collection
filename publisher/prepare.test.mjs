@@ -51,10 +51,20 @@ test('assemble a reviewed ScottFree package without running its scripts',t=>{
   set(launch,listing)
   const result=assemble(tmp)
   const combined=JSON.parse(result.get('package.json'))
-  assert.deepEqual(Object.keys(combined.uai.listings),['march-31','woods-350','relay'])
+  assert.deepEqual(Object.keys(combined.uai.listings),['march-31','woods-350','relay','zork1','zork2','zork3'])
   assert.deepEqual(Object.keys(combined.uai.engines),Object.keys(combined.exports))
   assert.equal(combined.uai.engines['./scott-free'].displayName,'ScottFree')
   assert.equal(combined.uai.engines['./cave'].displayName,'Colossal Cave 8086')
+  assert.equal(combined.uai.engines['./z-machine'].displayName,'Z-machine')
+  assert.equal(combined.uai.engine,'./z-machine')
+  assert.deepEqual(combined.uai.extensions,['.z3','.z4','.z5','.z8'])
+  for(const key of ['zork1','zork2','zork3']){
+    assert.deepEqual(result.get('z-machine/games/'+key+'/cover.webp'),
+      readFileSync(new URL('../infocom/art/'+key+'.webp',import.meta.url)))
+  }
+  assert.equal(JSON.parse(result.get('z-machine/games/zork1/listing.json')).edition,'r119-880429')
+  assert.deepEqual([...result.keys()].filter(x=>/\.z[0-9]$/i.test(x)),
+    [1,2,3].map(i=>'z-machine/games/zork'+i+'/zork'+i+'.z3'))
   assert.equal(combined.scripts,undefined)
   assert.deepEqual(JSON.parse(result.get('scott-free/'+launch)),{...listing,engine:combined.name+'/scott-free'})
   assert.equal(result.get('scott-free/games/relay/relay.dat').toString(),dat)

@@ -16,6 +16,7 @@ jobs:
           submodules: false
       - name: Verify historical game files
         run: |
+          (cd research/infocom/sources && sha256sum -c SHA256SUMS)
           (cd research/colossal-cave/sources && sha256sum -c SHA256SUMS)
           (cd research/scott-adams/sources && sha256sum -c SHA256SUMS)
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
@@ -25,4 +26,4 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm install --no-save --prefer-online --ignore-scripts --no-audit --no-fund universal-adventure-interface@latest
       - name: Check UAI controls and original diagnostic games
-        run: node --test scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs
+        run: node --test infocom/*.test.mjs scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs
