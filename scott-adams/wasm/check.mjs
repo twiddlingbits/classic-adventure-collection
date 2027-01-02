@@ -4,6 +4,7 @@ import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {runServer} from 'universal-adventure-interface/server'
 import {opening,labels,routes} from '../oracle/routes.mjs'
+import {library} from './shareware.mjs'
 import {createRelay} from './session.mjs'
 
 const bytes=readFileSync(new URL('../../.local/scottfree/ref.wasm',import.meta.url))
@@ -11,7 +12,8 @@ const module=await WebAssembly.compile(bytes)
 const createSession=()=>createRelay(module)
 const title='Relay Hut'
 if(process.argv.includes('--preview')){
-  const server=await runServer({createSession,title,port:0})
+  const directory=process.argv[process.argv.indexOf('--preview')+1]
+  const server=await runServer(directory?{games:library(module,directory),port:0}:{createSession,title,port:0})
   console.log(server.url)
   process.once('SIGINT',()=>server.close())
 }else await check()
@@ -63,7 +65,7 @@ async function check(){
       conn.close()
       conn=open()
       frame=await conn.read()
-      if(!frame.view.location.description.includes('Signal loft'))throw Error('Lost position')
+      if(!frame.view.fixedScreen.rows.join('\n').includes('Signal loft'))throw Error('Lost position')
       await step('submit','S')
       await step('undo')
       await step('redo')
@@ -89,7 +91,7 @@ async function check(){
     for(const [i,frame] of local.entries())assert.deepEqual(frame,hosted[i],'Frame '+i)
     assert.equal(local.length,n+7)
     for(const [i,room] of ['Relay hut','Signal loft','Relay hut','Signal loft'].entries())
-      assert.ok(local.at(i-4).view.location.description.includes(room))
+      assert.ok(local.at(i-4).view.fixedScreen.rows.join('\n').includes(room))
     console.log(bytes.length,'bytes,',n,'reference frames,',local.length,'matching UAI server and IndexedDB frames')
   } finally {
     await server.close()

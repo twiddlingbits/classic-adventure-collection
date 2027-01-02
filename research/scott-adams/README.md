@@ -1,5 +1,9 @@
 # Scott Adams and Adventure International
 
+## Current player
+
+We selected ScottFree 1.14 compiled to WebAssembly. See the [playtest and TRS-80 comparison](trs80-comparison.md) for the input versions, measured differences and scope. The JavaScript VM remains a diagnostic reference.
+
 ## Findings from the interpreter review
 
 Read the [independent implementation assessment](engine-assessment.md) for tradeoffs between the existing TypeScript VM, a portable JavaScript interpreter and C compiled to WebAssembly.
@@ -53,15 +57,15 @@ The [runnable comparison](../../scott-adams/README.md) exercises Eric Grill’s 
 
 The [format notes](https://github.com/MikeTaylor/scottkit/blob/master/docs/notes/Definition.txt#L32-L67) describe two action codes per packed value and the separate parameter list. The candidate [virtual machine](https://github.com/EricGrill/scott-adams-interpreter/blob/285b02f0f7ba9d07436148ceabea563c03977f4e/src/engine/vm.ts#L243-L248) and [action handlers](https://github.com/EricGrill/scott-adams-interpreter/blob/285b02f0f7ba9d07436148ceabea563c03977f4e/src/engine/actions.ts) need further work.
 
-**Recommendation.** Keep the UAI session and the diagnostic fixture. Use a small platform-independent DAT interpreter with explicit action decoding, rule ordering and input validation. Treat the existing TypeScript code as a parser and state reference. Compare every probe with a second implementation before accepting the engine. The test does not require a new UAI field.
+**Earlier recommendation from the TypeScript review.** Keep the UAI session and the diagnostic fixture. Use a small platform-independent DAT interpreter with explicit action decoding, rule ordering and input validation. Treat the existing TypeScript code as a parser and state reference. Compare every probe with a second implementation before accepting the engine. The test does not require a new UAI field.
 
 ## Relay Hut results
 
 The [independent comparison](../../scott-adams/oracle/README.md) checks the order of markers emitted by an original game, with additional assertions on selected responses. The native C driver and the portable JavaScript session passed seven routes covering 82 commands. The JavaScript version also exchanged 89 checkpoints between Chrome and Node. These tests revealed errors in handling missing directions, bulk transfers and lamp timing. Regression tests now cover all three.
 
-The [direct WebAssembly proof](../../scott-adams/wasm/README.md) uses ScottFree 1.14 through Clang 19.1.7 from Zig 0.14.1. Its UAI browser-local player and Node server matched on 96 frames, including history controls. The key display finding was that a fresh room description can differ from the last visible one. Preserve the top window when saving. The prototype is confined to Relay Hut. No original TRS-80 session has been compared frame by frame yet.
+The [direct WebAssembly proof](../../scott-adams/wasm/README.md) uses ScottFree 1.14 through Clang 19.1.7 from Zig 0.14.1. Its UAI browser-local player and Node server matched on 96 frames, including history controls. The key display finding was that a fresh room description can differ from the last visible one. Preserve the top window when saving. For historical games see the [separate comparison](trs80-comparison.md).
 
-## UAI integration plan
+## UAI integration checklist
 
 1. Load the selected listing’s entry through UAI’s game source. Start with the text DAT format. Parse as data, bound counts and string sizes, and reject invalid references before starting play.
 2. Keep one session per playthrough. Factor out terminal input, DOM updates, clock and randomness. Save the action state, player and object positions, flags, counters, lamp, pending question and random state. Tie checkpoints to the game bytes.

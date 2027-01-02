@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {fixture} from './signal-data.mjs'
-import {createSession} from './engine.mjs'
+import {createSession} from './comparison.mjs'
 import {initialState,command} from './machine.mjs'
 import {parseDat} from './dat.mjs'
 

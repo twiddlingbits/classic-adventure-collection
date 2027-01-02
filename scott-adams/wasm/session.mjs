@@ -1,11 +1,28 @@
-// Laboratory adapter for the original Relay Hut test data only.
-// No File input, host filesystem, networking or external game loading.
+// Use only reviewed text DATs. Each position gets an isolated Wasm instance.
 import {dat} from '../oracle/relay.mjs'
+import {parseDat} from '../dat.mjs'
+import {display,roomRows,scroll} from './screen.mjs'
 const encode=new TextEncoder(), decode=new TextDecoder()
-const bytes=encode.encode(dat)
-if(bytes.length>4096)throw Error('Test data exceeds the input area')
-
 export function createRelay(module){
+  return session(module,encode.encode(dat),'relay-hut','Relay Hut','relay-1')
+}
+
+export async function createSession(module,source){
+  const bytes=await source.read(source.entry)
+  if(!(bytes instanceof Uint8Array)||bytes.length>65536)throw Error('Expected a small text DAT')
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  const digest=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')
+  return session(module,bytes,source.listing?.id??'scottfree',source.listing?.title??'ScottFree',digest,source.listing?.edition)
+}
+
+function session(module,bytes,gameId,title,digest,edition=''){
+  // One 1997 conversion parks an item in slot 50 outside its 35 rooms.
+  // Preserve this value only for those exact bytes, without changing the data.
+  const offstage=digest==='aa0cae2828fcbac6df3628faab4c74910625e6359b70a8e8aaa24316bc135d5a'?50:undefined
+  const game=parseDat(bytes,{offstage})
+  if(bytes.length>65536||game.items.length<10)throw Error('Unsupported ScottFree database size')
+  const size=56+game.items.length
+  const identity=JSON.stringify([gameId,edition,digest])
   let current
   const exit={}
   // Only libc's unused I/O fallback paths import WASI. Fail on any use.
@@ -21,12 +38,10 @@ export function createRelay(module){
     const read=p=>decode.decode(mem().subarray(p,mem().indexOf(0,p)))
     mem().set(bytes,e.bytes())
     e.setup(bytes.length)
-    const fields=()=>new Int32Array(e.memory.buffer,e.state(0),66)
+    const fields=()=>new Int32Array(e.memory.buffer,e.state(0),size)
     if(cp){
       fields().set(cp.fields)
       e.state(1)
-      // Look() can show newer information than the last actual screen.
-      mem().set(encode.encode(cp.top+'\0'),e.top())
     }
     return text=>{
       let ended=false
@@ -38,37 +53,49 @@ export function createRelay(module){
         ended=true
       }
       const reply=read(e.bottom())
-      const advanced=text!==undefined && !reply.includes("word(s) I don't know")
-      current={fields:Array.from(fields()),top:read(e.top()),ended,turn:(cp?.turn??0)+Number(advanced)}
+      const advanced=!!e.accepted()
+      const shown=new Int32Array(e.memory.buffer,e.shownRoom(),game.items.length+2)
+      const top=(shown[0]||!cp)?roomRows(game,shown):cp.top
+      const history=scroll(cp?.history,text,reply,ended,shown[0]!==0,top)
+      current={fields:Array.from(fields()),top,history,ended,turn:(cp?.turn??0)+Number(advanced)}
       return {parts:[{type:'text',text:reply.trim()}],status:ended?'ended':advanced||text===undefined?'ok':'unknown',
               ...(text===undefined?{}:{turnsSpent:Number(advanced),createsUndoPoint:advanced})}
     }
   }
   return {
-    gameId:'relay-hut',requires:[],presentation:'structured',
+    gameId,requires:[],presentation:'screen',
     start(){return position()()},
     submit(input){
-      if(!current || current.ended || input.kind!=='line'||typeof input.text!=='string'||!/^[ -~]{1,64}$/.test(input.text))
+      if(!current || current.ended || input?.kind!=='line'||typeof input.text!=='string'||!/^[ -~]{0,64}$/.test(input.text))
         throw Error('Expected a short ASCII command')
       return position(current)(input.text)
     },
     getPlayerView(){
-      const title='Relay Hut'
       if(!current)return {title,screen:'ready',input:{kind:'none'}}
       return {title,screen:current.ended?'end':'play',turn:current.turn,
-              location:{name:'Location',description:current.top.trimEnd()},
-              input:current.ended?{kind:'none'}:{kind:'line',prompt:'> '}}
+              fixedScreen:display(current),
+              input:current.ended?{kind:'none'}:{kind:'line',literal:true}}
     },
     snapshot(){
       if(!current)throw Error('No position')
-      return {formatVersion:1,state:structuredClone(current)}
+      return {formatVersion:2,state:{identity,...structuredClone(current)}}
     },
     restore(save){
       const s=save?.state
-      if(save?.formatVersion!==1 || !Array.isArray(s?.fields) || s.fields.length!==66 ||
+      if(!Number.isSafeInteger(save?.formatVersion) || typeof s?.identity!=='string' ||
+         !Array.isArray(s.fields) || !Number.isSafeInteger(s.turn))throw Error('Invalid checkpoint')
+      if(save.formatVersion!==2 || s.identity!==identity)
+        throw Object.assign(Error('Different ScottFree edition or format'),{code:'UAI_INCOMPATIBLE_SAVE'})
+      const room=n=>n>=0&&n<game.rooms.length
+      if(s.fields.length!==size ||
          !Array.from(s.fields).every(x=>Number.isInteger(x)&&x===(x|0)) ||
-         typeof s.top!=='string'||encode.encode(s.top).length>=8192 || typeof s.ended!=='boolean' ||
-         !Number.isSafeInteger(s.turn) || s.turn<0)throw Error('Invalid test checkpoint')
+         !room(s.fields[2]) || !room(s.fields[3]) ||
+         !s.fields.slice(56).every(n=>room(n)||n===255||n===offstage) ||
+         s.fields[7]<0 || s.fields[7]>4096 ||
+         !Array.from({length:16},(_,i)=>s.fields[9+i*3]).every(room) ||
+         ![s.top,s.history].every(rows=>Array.isArray(rows)&&rows.length<=1024&&
+           Array.from(rows).every(r=>typeof r==='string'&&/^[ -~]{0,64}$/.test(r))) || typeof s.ended!=='boolean' ||
+         s.turn<0)throw Error('Invalid checkpoint')
       current=structuredClone(s)
       return {status:s.ended?'ended':'ok',parts:[]}
     }

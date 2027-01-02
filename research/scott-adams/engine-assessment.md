@@ -1,5 +1,7 @@
 # Should we write our own Scott Adams interpreter?
 
+> Earlier independent assessment. The project subsequently selected ScottFree compiled to WebAssembly. See the [historical game checks](trs80-comparison.md) for the next phase.
+
 **Continue the collection’s JavaScript interpreter for ScottFree text DAT.** Keep ScottFree 1.14 as an independent check on behavior. Both JavaScript and WebAssembly ran the original diagnostic game in Node and Chrome. The JavaScript version already accepts game bytes through the Universal Adventure Interface (UAI), validates them and restores a saved position. The WebAssembly experiment is a useful second implementation when a rule or a display update is in doubt.
 
 This assessment covers the local prototypes reviewed on 2 January 2027. All of the tests used original diagnostic data. No historical game or edition has been certified by these results.

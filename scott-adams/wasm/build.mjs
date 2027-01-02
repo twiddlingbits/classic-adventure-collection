@@ -28,15 +28,27 @@ void GetInput`)
 int PerformLine`)
 .replaceAll('exit(', 'halt(')
 .replace('&mn,&trm,&ct)','&mn,&trm)')
+// The disk interpreter preserves leading spaces in authored messages,
+// and starts long inventory labels on a fresh row. Keep the rule tables intact.
+body=body.replace('while(*buffer && isspace(*buffer))',String.raw`while(*buffer=='\n')`)
+  .replace('Output(Items[ct].Text);',String.raw`if(OutputPos+strlen(Items[ct].Text)+1>62) Output("\n");
+             Output(Items[ct].Text);`)
+// Bound the old fixed C buffers for the fields checked by the DAT reader.
+body=body.replace('OutputPos+strlen(word)>(Width-2)', 'OutputPos+strlen(word)>Width')
+  .replace('(n*100)/GameHeader.Treasures','GameHeader.Treasures ? (n*100)/GameHeader.Treasures : 0')
+  .replace('char tmp[1024]', 'char tmp[4097]')
+  .replace('char block[512]', 'char block[4097]')
+  .replace('char word[80]', 'char word[4097]')
+  .replace('char lastword[16]', 'char lastword[4097]')
 body+=`
 static void cycle(int opening){
  int vb,no;
  if(!opening)goto request;
- `+raw.slice(loop,input)+'request: GetInput(&vb,&no); if(vb<0)return;\n'+raw.slice(input+'GetInput(&vb,&no);'.length)
+ `+raw.slice(loop,input)+'request: GetInput(&vb,&no); if(vb<0)return; advanced=1;\n'+raw.slice(input+'GetInput(&vb,&no);'.length)
 body=body.replaceAll('#include <curses.h>','#include "shim.h"')
 body=body.replace('#include <signal.h>','').replace(/(int PerformActions[^]*?)\breturn;/,'$1return 0;')
 
-fs.writeFileSync(join(dir,'trial.c'),'/* Modified for the Relay Hut WebAssembly test. See scott-adams/wasm/build.mjs. */\n'+body+'\n#include "bridge.h"\n')
+fs.writeFileSync(join(dir,'trial.c'),'/* Modified for the UAI WebAssembly test. See scott-adams/wasm/build.mjs. */\n'+body+'\n#include "bridge.h"\n')
 execFileSync(process.env.ZIG??'zig',['cc','-target','wasm32-wasi','-std=gnu11','-Os',
   '-I'+import.meta.dirname,'-Wno-deprecated-non-prototype','-fwrapv','-mexec-model=reactor',
   '-o','ref.wasm','trial.c'],{cwd:dir,stdio:'inherit'})

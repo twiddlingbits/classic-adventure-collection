@@ -117,7 +117,7 @@ function readAction(number, limits, index) {
 }
 
 /** Read a complete text DAT database. Header table sizes are inclusive last indices. */
-export function parseDat(bytes) {
+export function parseDat(bytes,{offstage}={}) {
   const {number, quoted, finish} = reader(bytes)
   number('header marker', -32768)
   const item = number('last item', 0, 255)
@@ -147,7 +147,7 @@ export function parseDat(bytes) {
   const items = Array.from({length: item + 1}, () => {
     const name = quoted('item')
     const location = number('item location', -1, 255)
-    if (location !== 255 && location > room) invalid('invalid item location')
+    if (location !== 255 && location > room && location !== offstage) invalid('invalid item location')
     const suffix = /\/([^/]*)\/?$/.exec(name)
     const text = suffix ? name.slice(0, suffix.index) : name
     const noun = suffix && suffix[1] !== '*' ? suffix[1] : ''
