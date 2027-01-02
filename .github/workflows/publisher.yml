@@ -1,0 +1,24 @@
+name: Publisher smoke test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm install --no-save --prefer-online --ignore-scripts --no-audit --no-fund universal-adventure-interface@latest
+      - name: Check UAI controls and original diagnostic games
+        run: node --test scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs

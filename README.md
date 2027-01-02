@@ -46,23 +46,22 @@ The [collection packer](publisher/prepare.mjs) stages one `original-adventure-co
 
 The collection keeps each game’s selector, ID, edition, date and entry filename. Use the new export IDs for host approvals. A host that stores journeys by export may need to map earlier keys. The packer checks the reviewed ScottFree engine, source and notices together, then exercises each edition with the Node.js and browser engines. See [runtime and rebuild instructions](publisher/README.md).
 
-From a clean commit with the UAI CLI installed through npm, run `npm run release` for the local archive, listing review and checksums. Check the output against the [distribution requirements](REQUIREMENTS.md#6-distribution-and-verification). After approval, push the exact reviewed commit to the default branch. Only then use `npm run release -- --draft` to create a draft tagged `v<version>`. Review the files and notices in [GitHub Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) and publish manually. The [catalog](https://github.com/twiddlingbits/universal-adventure-catalog#publish-a-game) follows the latest published release. Check the resolved tag, checksum and full listing set. Take a Lantern approves executable changes separately.
+From a clean commit with development dependencies installed, run `npm run release` for the local archive, listing review and checksums. Check the output against the [distribution requirements](REQUIREMENTS.md#6-distribution-and-verification). After approval, push the exact reviewed commit to the default branch. Only then use `npm run release -- --draft` to create a draft tagged `v<version>`. Review the files and notices in [GitHub Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) and publish manually. The [catalog](https://github.com/twiddlingbits/universal-adventure-catalog#publish-a-game) follows the latest published release. Check the resolved tag, checksum and full listing set. Take a Lantern approves executable changes separately.
 
 ## Local Colossal Cave playtest
 
 Both Fortran builds run under an 8086 interpreter. Each edition has a [listing](colossal-cave/package/games) for the same engine. The engine reads the program, text and prepared initial state through UAI. The DOS integration owns the machine and the terminal owns history.
 
-For the full development test suite and local players, this checkout uses a sibling UAI development build. After the standalone build, place UAI beside this checkout and build it once. If you already have that checkout, skip the clone line.
+The tests and local players use `universal-adventure-interface` from npm. The development dependency tracks `latest`. The lockfile selects the exact version for `npm ci`, including the CLI used by npm scripts. After the standalone build, run the following in this checkout.
 
 ```powershell
-git clone https://github.com/twiddlingbits/universal-adventure-interface.git ../universal-adventure-interface
-npm --prefix ../universal-adventure-interface ci --ignore-scripts
-npm --prefix ../universal-adventure-interface run build
 npm ci --ignore-scripts
 npm test
 node play.mjs 31
 node play.mjs 350
 ```
+
+To adopt a newer UAI version, run `npm update universal-adventure-interface --ignore-scripts` and repeat the tests. The [publisher smoke test](.github/workflows/publisher.yml) runs the original diagnostic fixtures and UAI controls without external game files.
 
 Answer `no`, then try `enter`, `get lamp`, `:undo`, `:redo` and `:quit`. The original question is part of the opening text. Saved positions carry the latest output and a compressed machine checkpoint so restoring the question needs no replay. A saved result restored through Undo has no new move or undo flag.
 

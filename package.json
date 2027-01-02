@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "colossal-cave-1977": "file:colossal-cave/package",
-    "universal-adventure-interface": "file:../universal-adventure-interface"
+    "colossal-cave-1977": "file:colossal-cave/package"
   },
   "scripts": {
     "build:cave": "node colossal-cave/cave-8086/setup.mjs && node colossal-cave/stage.mjs",
@@ -33,6 +32,7 @@
     "buffer": "^6.0.3",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
-    "playwright-core": "^1.66.1"
+    "playwright-core": "^1.66.1",
+    "universal-adventure-interface": "latest"
   }
 }

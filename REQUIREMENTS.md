@@ -66,7 +66,7 @@ If browser storage is unavailable, saving fails or a file is incompatible, expla
 
 ## 6. Distribution and verification
 
-**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. Local player development uses a sibling UAI checkout. Release preparation must work independently with the verified local Cave build, the reviewed operator-supplied ScottFree package and installed build dependencies.
+**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. Local players and tests use the npm UAI development dependency pinned by the lockfile. Release preparation must work independently with the verified local Cave build, the reviewed operator-supplied ScottFree package and installed build dependencies.
 
 The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
 

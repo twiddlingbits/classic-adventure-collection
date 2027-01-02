@@ -12,7 +12,7 @@ Keep the reviewed [engine build](pack/README.md), corresponding source, GPL and 
 
 ## Run the tests
 
-Use Node 24, the built UAI sibling checkout and the collection’s npm dependencies. From the collection root, run `npm run test:scott` with Chrome installed.
+Use Node 24 and run `npm ci --ignore-scripts` from the repository root to install the UAI player library and test dependencies from npm. From the collection root, run `npm run test:scott` with Chrome installed.
 
 - [The engine](engine.mjs) accepts the compiled ScottFree module. The [DAT loader](dat.mjs) checks the data before the C interpreter runs. The earlier [JavaScript machine](machine.mjs) and [session](comparison.mjs) remain for independent comparisons.
 - [Relay Hut](oracle/README.md) checks rule behavior against a separately compiled ScottFree 1.14 reference. It exercises seven routes and restores between Node and Chrome. The [WebAssembly player](wasm/README.md) runs the same fixture through UAI with a browser-local connection and a Node server.
@@ -22,7 +22,7 @@ Use the [library test instructions](wasm/README.md#test-the-1997-collection) for
 
 ## Optional third-party TypeScript comparison
 
-Use the [collection setup](../README.md) with Node 24, the built UAI sibling package, npm dependencies and Chrome. Obtain only the four TypeScript engine files from [the reviewed revision](https://github.com/EricGrill/scott-adams-interpreter/tree/285b02f0f7ba9d07436148ceabea563c03977f4e/src/engine), preserving the upstream [MIT license](https://github.com/EricGrill/scott-adams-interpreter/blob/285b02f0f7ba9d07436148ceabea563c03977f4e/LICENSE). Keep those files in a separate local directory.
+Use the [collection setup](../README.md#local-colossal-cave-playtest) with Node 24, npm dependencies and Chrome. Obtain only the four TypeScript engine files from [the reviewed revision](https://github.com/EricGrill/scott-adams-interpreter/tree/285b02f0f7ba9d07436148ceabea563c03977f4e/src/engine), preserving the upstream [MIT license](https://github.com/EricGrill/scott-adams-interpreter/blob/285b02f0f7ba9d07436148ceabea563c03977f4e/LICENSE). Keep those files in a separate local directory.
 
 From the repository root, pass the directory containing `parser.ts`, `vm.ts`, `types.ts` and `actions.ts`.
 
