@@ -1,6 +1,6 @@
 # ScottFree for Universal Adventure Interface
 
-This experimental engine runs reviewed ScottFree 1.14 text DAT inputs in Node 24 and modern browsers. It uses the built-in `-t` layout of 64 columns by 24 rows, with 11 room rows and 13 scrolling rows. Games are separate. This package contains no historical game data, artwork or game listings.
+This engine runs reviewed ScottFree 1.14 text DAT inputs in Node 24 and modern browsers. It uses the built-in `-t` layout of 64 columns by 24 rows, with 11 room rows and 13 scrolling rows. Games are separate. This package contains no historical game data, artwork or game listings.
 
 ## Run a game
 

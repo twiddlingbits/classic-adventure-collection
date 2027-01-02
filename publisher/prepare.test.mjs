@@ -38,6 +38,14 @@ test('assemble a reviewed ScottFree package without running its scripts',t=>{
   assert.deepEqual(JSON.parse(result.get('scott-free/'+launch)),{...listing,engine:combined.name+'/scott-free'})
   assert.equal(result.get('scott-free/games/relay/relay.dat').toString(),dat)
   assert.ok(!result.has('scott-free/games/relay/notes.txt')&&!result.has('scott-free/games/relay/extra.dat'))
+  const cover='games/relay/cover.webp'
+  const common=readFileSync(new URL('../scott-adams/art/cover.webp',import.meta.url))
+  assert.deepEqual(result.get('scott-free/'+cover),common)
+  assert.equal(result.has('scott-free/art/cover.webp'),false)
+  const replacement=result.get('cave/games/march-31/cover.webp')
+  assert.notDeepEqual(replacement,common)
+  writeFileSync(join(tmp,cover),replacement)
+  assert.deepEqual(assemble(tmp).get('scott-free/'+cover),replacement)
   for(const entry of ['../other.dat','other.mjs','CON.dat']){
     set(launch,{...listing,entry})
     assert.throws(()=>assemble(tmp),/DAT basename/)

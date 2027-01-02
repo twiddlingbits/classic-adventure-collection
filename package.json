@@ -1,6 +1,6 @@
 {
   "name": "original-adventure-collection",
-  "version": "0.1.0-experimental.8",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "dependencies": {

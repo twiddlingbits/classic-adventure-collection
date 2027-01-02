@@ -42,7 +42,7 @@ The [collection packer](publisher/prepare.mjs) stages one `original-adventure-co
 | Export | Game selectors | Files for each game |
 | --- | --- | --- |
 | `original-adventure-collection/cave` | `march-31`, `woods-350` | Listing, cover, `cave.exe`, `text.dat`, `opening.json` |
-| `original-adventure-collection/scott-free` | Every key in the supplied package’s `uai.listings` | Listing, the named DAT file and an optional `cover.webp` |
+| `original-adventure-collection/scott-free` | Every key in the supplied package’s `uai.listings` | Listing, the named DAT file and a shared cover unless the edition supplies its own `cover.webp` |
 
 The collection keeps each game’s selector, ID, edition, date and entry filename. Use the new export IDs for host approvals. A host that stores journeys by export may need to map earlier keys. The packer checks the reviewed ScottFree engine, source and notices together, then exercises each edition with the Node.js and browser engines. See [runtime and rebuild instructions](publisher/README.md).
 

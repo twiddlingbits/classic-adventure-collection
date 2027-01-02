@@ -86,6 +86,7 @@ export function assemble(directory){
       add(family+'/'+path,json({...listing,engine}))
       const resources=cave?[listing.entry,'text.dat','opening.json']:[listing.entry]
       if(cave||existsSync(join(root,folder,'cover.webp')))resources.push('cover.webp')
+      else add(family+'/'+folder+'cover.webp',file(repo,'scott-adams/art/cover.webp'))
       for(const item of resources)add(family+'/'+folder+item,file(root,folder+item,/\.dat$/i.test(item)&&!cave?65536:4*1024*1024))
     }
   }
