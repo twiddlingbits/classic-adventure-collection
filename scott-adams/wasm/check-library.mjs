@@ -38,7 +38,7 @@ try{
      const step=async(action,text)=>{
        state=await c.send({action,revision:state.revision,requestId:crypto.randomUUID(),...(text?{input:{kind:'line',text}}:{}),...(['save','load'].includes(action)?{name:'test'}:{})},new AbortController().signal,()=>{})
        const {view,result,canUndo,canRedo}=state
-       if(!view.fixedScreen||view.fixedScreen.rows.some(l=>Array.from(l).length!==64))throw Error(id+' bad grid')
+       if(view.fixedScreen?.rows.length!==24||view.fixedScreen.rows.some(l=>Array.from(l).length!==64))throw Error(id+' bad grid')
        frames.push({view,result,canUndo,canRedo})
      }
      try{

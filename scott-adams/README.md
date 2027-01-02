@@ -1,6 +1,6 @@
 # Scott Adams adventures with ScottFree
 
-The [ScottFree WebAssembly player](wasm/README.md) runs reviewed text DAT files through UAI in Node and Chrome. See the [TRS-80 screen comparison](../research/scott-adams/trs80-comparison.md) for the 13 overlapping editions. The repository contains two original diagnostic adventures. All historical game files stay outside Git.
+The [ScottFree WebAssembly player](wasm/README.md) runs reviewed text DAT files through UAI in Node and Chrome. The player uses ScottFree’s 64 × 24 terminal display. See the [TRS-80 screen comparison](../research/scott-adams/trs80-comparison.md) for the 13 overlapping editions. The repository contains two original diagnostic adventures. All historical game files stay outside Git.
 
 ## Run the tests
 

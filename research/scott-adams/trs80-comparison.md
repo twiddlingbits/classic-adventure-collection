@@ -2,6 +2,18 @@
 
 The collection uses [ScottFree 1.14 compiled to WebAssembly](../../scott-adams/wasm/README.md) for the local playtest. The historical reference is Adventure International's 8.5 interpreter running on an emulated Z80. Earlier TRS-80 interpreters may look different. This comparison covers opening moves.
 
+## ScottFree in a terminal
+
+The current [UAI player](../../scott-adams/wasm/README.md) uses ScottFree 1.14's built-in `-t` layout. The visible screen has 64 columns, 11 room rows and 13 scrolling rows. The original C code writes the startup text, items, exits, dashed line and prompts. A small in-memory curses implementation gives UAI the resulting cells and cursor.
+
+For an independent check, compile the original ScottCurses.c against [PDCurses 3.9](https://github.com/wmcbrine/PDCurses/tree/6c1f95c4fa9f9f105879c2d99dd72a5bf335c046) in a Windows console. The local reference used a Windows portability wrapper, a fixed random sequence matching the playtest and a keyboard hook. Before each new line of input, read the character portions of both window buffers, followed by the lower window cursor column. Supply I, LOOK, N and S until the game ends. Compare all 1,536 cells with spaces intact at each live prompt. Check that the cursor is on the last row at the captured column.
+
+All 84 live prompts from the 18 historical inputs matched. Relay Hut added five matching prompts. The separate server and browser check includes control actions and ending frames, with all 194 pairs matching on the historical inputs. These checks cover the sampled positions. The Windows reference and captures are external to the repository.
+
+## Earlier 16-row experiment
+
+The following results apply to the [earlier custom display at 6723bce](https://github.com/twiddlingbits/original-adventure-collection/tree/6723bce/scott-adams). That experiment targeted the 8.5 TRS-80 disk layout. Its measurements do not describe the current 24-row player.
+
 ## Inputs
 
 | Archive | Contents | SHA-256 |

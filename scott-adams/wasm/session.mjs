@@ -1,7 +1,11 @@
 // Use only reviewed text DATs. Each position gets an isolated Wasm instance.
 import {dat} from '../oracle/relay.mjs'
 import {parseDat} from '../dat.mjs'
-import {display,roomRows,scroll} from './screen.mjs'
+const columns=64, lines=24, cells=columns*lines
+function display({grid,cursor,ended}){
+  const rows=Array.from({length:lines},(_,i)=>grid.slice(i*columns,(i+1)*columns))
+  return {columns,rows,...(ended?{}:{cursor:{row:Math.floor(cursor/columns),column:cursor%columns}})}
+}
 const encode=new TextEncoder(), decode=new TextDecoder()
 export function createRelay(module){
   return session(module,encode.encode(dat),'relay-hut','Relay Hut','relay-1')
@@ -42,6 +46,8 @@ function session(module,bytes,gameId,title,digest,edition=''){
     if(cp){
       fields().set(cp.fields)
       e.state(1)
+      mem().set(encode.encode(cp.grid),e.grid())
+      e.resume(cp.cursor)
     }
     return text=>{
       let ended=false
@@ -54,10 +60,8 @@ function session(module,bytes,gameId,title,digest,edition=''){
       }
       const reply=read(e.bottom())
       const advanced=!!e.accepted()
-      const shown=new Int32Array(e.memory.buffer,e.shownRoom(),game.items.length+2)
-      const top=(shown[0]||!cp)?roomRows(game,shown):cp.top
-      const history=scroll(cp?.history,text,reply,ended,shown[0]!==0,top)
-      current={fields:Array.from(fields()),top,history,ended,turn:(cp?.turn??0)+Number(advanced)}
+      const grid=decode.decode(mem().subarray(e.grid(),e.grid()+cells))
+      current={fields:Array.from(fields()),grid,cursor:e.cursor(),ended,turn:(cp?.turn??0)+Number(advanced)}
       return {parts:[{type:'text',text:reply.trim()}],status:ended?'ended':advanced||text===undefined?'ok':'unknown',
               ...(text===undefined?{}:{turnsSpent:Number(advanced),createsUndoPoint:advanced})}
     }
@@ -78,13 +82,13 @@ function session(module,bytes,gameId,title,digest,edition=''){
     },
     snapshot(){
       if(!current)throw Error('No position')
-      return {formatVersion:2,state:{identity,...structuredClone(current)}}
+      return {formatVersion:3,state:{identity,...structuredClone(current)}}
     },
     restore(save){
       const s=save?.state
       if(!Number.isSafeInteger(save?.formatVersion) || typeof s?.identity!=='string' ||
          !Array.isArray(s.fields) || !Number.isSafeInteger(s.turn))throw Error('Invalid checkpoint')
-      if(save.formatVersion!==2 || s.identity!==identity)
+      if(save.formatVersion!==3 || s.identity!==identity)
         throw Object.assign(Error('Different ScottFree edition or format'),{code:'UAI_INCOMPATIBLE_SAVE'})
       const room=n=>n>=0&&n<game.rooms.length
       if(s.fields.length!==size ||
@@ -93,8 +97,9 @@ function session(module,bytes,gameId,title,digest,edition=''){
          !s.fields.slice(56).every(n=>room(n)||n===255||n===offstage) ||
          s.fields[7]<0 || s.fields[7]>4096 ||
          !Array.from({length:16},(_,i)=>s.fields[9+i*3]).every(room) ||
-         ![s.top,s.history].every(rows=>Array.isArray(rows)&&rows.length<=1024&&
-           Array.from(rows).every(r=>typeof r==='string'&&/^[ -~]{0,64}$/.test(r))) || typeof s.ended!=='boolean' ||
+         typeof s.grid!=='string'||s.grid.length!==cells||/[^ -~]/.test(s.grid)||
+         !Number.isInteger(s.cursor)||s.cursor<11*columns||s.cursor>=cells||
+         typeof s.ended!=='boolean' ||
          s.turn<0)throw Error('Invalid checkpoint')
       current=structuredClone(s)
       return {status:s.ended?'ended':'ok',parts:[]}

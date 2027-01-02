@@ -79,6 +79,24 @@ async function check(){
     const hosted=await replay()
     assert.ok(calls>0)
     assert.equal(hosted.length,local.length)
+    const first=local[0].view.fixedScreen
+    assert.match(first.rows[2],/^Obvious exits: North\./)
+    assert.match(first.rows[4],/^I can also see: Fixed bolt\. Bronze coil\. \*Amber gem\./)
+    assert.match(first.rows[7],/^<-{60}>  $/)
+    assert.match(first.rows[15],/^Scott Free,/)
+    assert.deepEqual(local[1].view.fixedScreen.rows.slice(0,11),first.rows.slice(0,11))
+    assert.ok(local[1].view.fixedScreen.rows.some(line=>line.includes('BLURP')))
+    for(const {view} of local){
+      const {rows,columns,cursor}=view.fixedScreen
+      assert.equal(columns,64)
+      assert.equal(rows.length,24)
+      assert.ok(rows.every(line=>line.length===64))
+      if(view.screen==='end')assert.equal(cursor,undefined)
+      else{
+        assert.deepEqual(cursor,{row:23,column:21})
+        assert.equal(rows[23].slice(0,cursor.column),'Tell me what to do ? ')
+      }
+    }
     let n=0
     for(const steps of Object.values(routes)){
       for(const [cmd,expect,pattern] of [['open',opening],...steps]){

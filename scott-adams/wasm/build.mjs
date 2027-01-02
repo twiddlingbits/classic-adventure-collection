@@ -21,20 +21,17 @@ const raw=source('ScottCurses.c','9258751a46368dfa9033891c50e433899043c932d8ca13
 const start=raw.indexOf('void main('), loop=raw.indexOf('while(1)',start), input=raw.indexOf('GetInput(&vb,&no);',loop)
 if(start<0||loop<0||input<0)throw Error("wrong source")
 let body=raw.slice(0,start).replace('wprintw(Bottom,word);','wprintw(Bottom,"%s",word);')
-.replace(/void LineInput[^]*?void GetInput/,`void LineInput(char *buf){strcpy(buf,cmd);pending=0;}
-void GetInput`)
 .replace(/(Output\([^\n]+;\s+wrefresh\(Bottom\);\s+)LineInput\(buf\);/,'if (!pending) { $1*vb=-1;return; } LineInput(buf);')
 .replace(/void SaveGame[^]*?int PerformLine/,`void SaveGame(void){ Output("Use host save."); }
 int PerformLine`)
 .replaceAll('exit(', 'halt(')
 .replace('&mn,&trm,&ct)','&mn,&trm)')
-// The disk interpreter preserves leading spaces in authored messages,
-// and starts long inventory labels on a fresh row. Keep the rule tables intact.
-body=body.replace('while(*buffer && isspace(*buffer))',String.raw`while(*buffer=='\n')`)
-  .replace('Output(Items[ct].Text);',String.raw`if(OutputPos+strlen(Items[ct].Text)+1>62) Output("\n");
-             Output(Items[ct].Text);`)
-// Bound the old fixed C buffers for the fields checked by the DAT reader.
-body=body.replace('OutputPos+strlen(word)>(Width-2)', 'OutputPos+strlen(word)>Width')
+// Retain the upstream startup credit, wrapping and TRS80_STYLE display.
+const banner=raw.slice(raw.indexOf('OutBuf("',start),raw.indexOf('LoadDatabase(f,',start))
+if(!banner.startsWith('OutBuf("'))throw Error('Missing ScottFree banner')
+body+='\nstatic void banner(void){'+banner+'}\n'
+// Bound C buffers for the fields checked by the DAT reader.
+body=body
   .replace('(n*100)/GameHeader.Treasures','GameHeader.Treasures ? (n*100)/GameHeader.Treasures : 0')
   .replace('char tmp[1024]', 'char tmp[4097]')
   .replace('char block[512]', 'char block[4097]')
