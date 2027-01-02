@@ -34,7 +34,7 @@ export function reviewedSources(directory){
 export function library(module,directory){
   const engine=createEngine(module)
   return reviewedSources(directory).map(({id,title,source,version})=>{
-    return {id,title,engineName:'ScottFree 1.14',shelf:'1997 shareware',
+    return {id,title,engineName:'ScottFree 1.14',category:'Original Adventures',
       description:version??'',autoStart:true,createSession:()=>engine.createSession(source)}
   })
 }
