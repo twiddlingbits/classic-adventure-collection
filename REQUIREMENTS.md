@@ -66,9 +66,11 @@ If browser storage is unavailable, saving fails or a file is incompatible, expla
 
 ## 6. Distribution and verification
 
-**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. The shared terminal and browser still require the private UAI source until its npm release. The following requirements apply to public release.
+**Current status.** The March 31 original and the 350-point expansion build and pass standalone verification from a clean Windows x64 checkout. Local player development uses a sibling UAI checkout. Release preparation must work independently with the verified local Cave build and installed build dependencies.
 
 The repository supplies the reusable player, interpreter integrations, approved game materials, listings, credits, build instructions and replay tests. Include or pin everything needed to build the playable editions. A clean checkout must work without access to private repositories, a private server or the maintainer's computer.
+
+Run [release preparation](README.md#prepare-a-colossal-cave-release) from the repository root. Stage only the two Cave editions and their shared engine. Exclude other families, compiler tools, archives, research files and saves. Keep the release archive under `dist/` and verify it with the UAI CLI before creating a draft. A GitHub draft must target the exact reviewed, pushed commit. Publish manually after checking the archive, SHA-256 checksum and [notices](THIRD-PARTY-NOTICES.txt).
 
 Take a Lantern selects a reviewed collection revision and provides its own branding, navigation and hosting. Each game has one authoritative listing in this collection. The site can combine those listings with the community catalog without copying game definitions between repositories.
 

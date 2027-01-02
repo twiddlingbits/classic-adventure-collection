@@ -1,6 +1,6 @@
 # Original Adventure Collection
 
-The collection currently runs two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface. Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
+The collection currently runs two editions of [Colossal Cave Adventure](research/colossal-cave/README.md) through the Universal Adventure Interface (UAI). Start with the March 31, 1977 original or the Crowther and Woods 350-point expansion.
 
 | Directory | Purpose |
 | --- | --- |
@@ -25,11 +25,30 @@ npm run verify:cave
 
 The first command downloads about 102 MB on a cold build. It checks the compiler, CPU module and both PDP-10 archives against [pinned hashes](colossal-cave/cave-8086/inputs.mjs), builds the original and the 350-point expansion and stages them locally. Later builds reuse verified files in `.local/cave-8086/` and work offline. The second command compares 26 fresh-process restores per edition, checks the original’s 331 messages and verifies the expansion’s full 350/350 transcript against a [native Fortran reference](colossal-cave/woods-350/README.md). See [sources and dependencies](colossal-cave/cave-8086/README.md#rebuild-locally).
 
+## Prepare a Colossal Cave release
+
+Use Node.js 24 and npm 11. The reviewed builds used npm 11.16.0. Run `npm run build:cave` first on Windows x64 to populate the local build directory. Refresh it when the pinned inputs or Fortran build steps change. Then run these commands from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run release:prepare
+```
+
+Preparation works offline with the build outputs and dependencies in place. It stages both editions, rebuilds the browser engine, repeats the standalone checks and tests checkpoint transfers between Node.js and browser builds. It writes `dist/colossal-cave-1977-<version>.tgz` from the [Cave package](colossal-cave/package/package.json). Only the [17 approved runtime files](research/colossal-cave/distribution.md#node-and-browser-builds) enter the archive. The checks stop if a different archive already occupies that filename.
+
+For a new release, update the version in the Cave package and engine, refresh the root lockfile and review the [component notices](THIRD-PARTY-NOTICES.txt). Commit the reviewed source changes. Install the UAI CLI through npm on your PATH and start from a clean checkout.
+
+```sh
+npm run release
+```
+
+UAI runs the preparation checks, verifies the package and both listings and writes checksums and catalog information to `dist/`. Review the local files. After pushing that exact commit, run `npm run release -- --draft` to create a GitHub draft tagged `colossal-cave-1977-v<version>`. Check the archive, notices and checksums in [Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) before manually publishing. Update the catalog separately after verifying the published download.
+
 ## Local Colossal Cave playtest
 
 Both Fortran builds run under an 8086 interpreter. Each edition has a [listing](colossal-cave/package/games) for the same engine. The engine reads the program, text and prepared initial state through UAI. The DOS integration owns the machine and the terminal owns history.
 
-The terminal and browser use the Universal Adventure Interface (UAI). Until its npm release, these additional steps require read access to the private UAI repository. After the standalone build, place UAI beside this checkout and build it once. If you already have that checkout, skip the clone line.
+For the full development test suite and local players, this checkout uses a sibling UAI development build. After the standalone build, place UAI beside this checkout and build it once. If you already have that checkout, skip the clone line.
 
 ```powershell
 git clone https://github.com/twiddlingbits/universal-adventure-interface.git ../universal-adventure-interface

@@ -1,4 +1,5 @@
 node_modules/
+/dist/
 colossal-cave/package/browser/
 *.tgz
 colossal-cave/package/runtime/

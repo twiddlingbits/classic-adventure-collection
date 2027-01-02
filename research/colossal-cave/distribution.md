@@ -11,7 +11,7 @@ See [input URLs and checksums](../../colossal-cave/cave-8086/inputs.mjs) and [bu
 
 ## Node and browser builds
 
-After staging both games, run `npm test` to build the browser export and verify that each engine can restore checkpoints from the other build. Run `npm run pack:game` to assemble a local tarball. Both environments import `colossal-cave-1977/engine`. The host supplies each edition's executable, text data and opening checkpoint through `GameSource`. The engine runs the same DOS code in both environments.
+After staging both games, run `npm test` to build the browser export and verify that each engine can restore checkpoints from the other build. Use [the publisher workflow](../../README.md#prepare-a-colossal-cave-release) for a release. The `npm run pack:game` alias runs `npm run release:prepare` and produces the local archive in `dist/`. Both environments import `colossal-cave-1977/engine`. The host supplies each edition's executable, text data and opening checkpoint through `GameSource`. The engine runs the same DOS code in both environments.
 
 For a real browser comparison, install the tarball and Universal Adventure Interface directly in a clean project with Chrome and `playwright-core`. Use the UAI walkthrough runner with the arguments `colossal-cave-1977 march-31 cave.json text.dat opening.json`, then `colossal-cave-1977 woods-350 woods-350.json text.dat opening.json`. The runner and JSON files are in the UAI package under `examples/walkthroughs/`. Run from the project root and include that path when naming the JSON file.
 
@@ -19,6 +19,6 @@ The package contains 17 files. Each edition supplies a listing, cover, DOS execu
 
 ## Rechecking a build
 
-Verify all four input digests before building. Compare the library lists under “Libraries Used” in both `cave.map` files. Confirm the packaged CPU matches the pinned source and that each edition contains its own executable, text, opening checkpoint, cover and listing. Run the [replay checks](README.md) and test restoring a checkpoint in a fresh process. Include the applicable notices for browser dependencies when bundling the browser engine.
+Verify all four input digests before building. Compare the library lists under “Libraries Used” in both `cave.map` files. Confirm the packaged CPU matches the pinned source and that each edition contains its own executable, text, opening checkpoint, cover and listing. Run the [replay checks](README.md) and test restoring a checkpoint in a fresh process. Check the [release notices](../../THIRD-PARTY-NOTICES.txt) against the browser bundle’s attribution and dependency licenses and the reviewed compiler’s license text. Include the notice file with the archive as a separate release asset.
 
 If a future build needs a different processor, the least disruptive option is to obtain explicit terms for the exact file. A replacement such as [PCjs](https://github.com/jeffpar/pcjs/blob/master/LICENSE.txt) would require adapting register, memory and interrupt handling, regenerating the opening states and verifying replay and saved games again. No replacement is included here.
