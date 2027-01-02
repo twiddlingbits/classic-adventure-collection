@@ -14,7 +14,9 @@
     "pack:game": "npm run build:browser && npm pack ./colossal-cave/package --ignore-scripts",
     "offline": "node colossal-cave/offline/build.mjs",
     "test:offline": "npm run offline && node colossal-cave/offline/check.mjs",
-    "test": "npm run build:browser && node --test colossal-cave/tests/*.test.mjs",
+    "test": "npm run build:browser && node --test colossal-cave/tests/*.test.mjs scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs",
+    "test:scott": "node --test scott-adams/*.test.mjs scott-adams/oracle/*.test.mjs && node scott-adams/oracle/chrome.mjs",
+    "test:scott:wasm": "node scott-adams/wasm/check.mjs",
     "play": "node play.mjs"
   },
   "devDependencies": {

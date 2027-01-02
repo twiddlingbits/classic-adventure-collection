@@ -2,6 +2,8 @@
 
 ## Findings from the interpreter review
 
+Read the [independent implementation assessment](engine-assessment.md) for tradeoffs between the existing TypeScript VM, a portable JavaScript interpreter and C compiled to WebAssembly.
+
 The target is a portable player for the text adventure data format. Start with one engine and a separate data file for each edition. Keep the game’s action tables, vocabulary and messages together. Do not transcribe each game into JavaScript or Classic Adventure Kit.
 
 | Lead | What it provides | How to evaluate it |
@@ -53,10 +55,16 @@ The [format notes](https://github.com/MikeTaylor/scottkit/blob/master/docs/notes
 
 **Recommendation.** Keep the UAI session and the diagnostic fixture. Use a small platform-independent DAT interpreter with explicit action decoding, rule ordering and input validation. Treat the existing TypeScript code as a parser and state reference. Compare every probe with a second implementation before accepting the engine. The test does not require a new UAI field.
 
+## Relay Hut results
+
+The [independent comparison](../../scott-adams/oracle/README.md) checks the order of markers emitted by an original game, with additional assertions on selected responses. The native C driver and the portable JavaScript session passed seven routes covering 82 commands. The JavaScript version also exchanged 89 checkpoints between Chrome and Node. These tests revealed errors in handling missing directions, bulk transfers and lamp timing. Regression tests now cover all three.
+
+The [direct WebAssembly proof](../../scott-adams/wasm/README.md) uses ScottFree 1.14 through Clang 19.1.7 from Zig 0.14.1. Its UAI browser-local player and Node server matched on 96 frames, including history controls. The key display finding was that a fresh room description can differ from the last visible one. Preserve the top window when saving. The prototype is confined to Relay Hut. No original TRS-80 session has been compared frame by frame yet.
+
 ## UAI integration plan
 
 1. Load the selected listing’s entry through UAI’s game source. Start with the text DAT format. Parse as data, bound counts and string sizes, and reject invalid references before starting play.
 2. Keep one session per playthrough. Factor out terminal input, DOM updates, clock and randomness. Save the action state, player and object positions, flags, counters, lamp, pending question and random state. Tie checkpoints to the game bytes.
-3. Preserve the split display documented in the [TRS-80 instructions](https://mocagh.org/ai/scottadams-loading-alt3.pdf#page=2). Keep the current room, objects and exits visible while responses scroll. Preserve explicit look replies even if the room is unchanged.
+3. Check the split display against the reference above and consult the [TRS-80 instructions](https://mocagh.org/ai/scottadams-loading-alt3.pdf#page=2). Keep the current room, objects and exits visible while responses scroll. Preserve explicit look replies even if the room is unchanged.
 4. Run one original fixture through the Node and browser entries. Compare each response and restored position, including automatic actions, continuations, darkness, scoring, abbreviations, save and undo. Check against a separate interpreter before testing any approved game edition.
 5. Add a catalog pointer only after an edition has a verified archive, source record, labeling, notices, save checks and a repeatable walkthrough.

@@ -5,7 +5,7 @@ The collection currently runs two editions of [Colossal Cave Adventure](research
 | Directory | Purpose |
 | --- | --- |
 | [colossal-cave](colossal-cave/) | Playable editions, build tools, offline player and regression tests |
-| [scott-adams](scott-adams/) | Interpreter evaluation with original test data |
+| [scott-adams](scott-adams/) | Text DAT interpreter, ScottFree reference checks and a WebAssembly experiment using original test data |
 | [research](research/README.md) | Edition history, sources, walkthroughs and [Scott Adams interpreter research](research/scott-adams/README.md) |
 
 The next planned family is Infocom. The [Z-machine notes](research/z-machine.md) cover the available interpreters.
