@@ -1,20 +1,20 @@
 {
-  "name": "classic-adventure-collection",
+  "name": "original-adventure-collection",
   "private": true,
   "type": "module",
   "dependencies": {
-    "colossal-cave-1977": "file:packages/colossal-cave-1977",
+    "colossal-cave-1977": "file:colossal-cave/package",
     "universal-adventure-interface": "file:../universal-adventure-interface"
   },
   "scripts": {
-    "build:cave": "node experiments/cave-8086/setup.mjs && node stage.mjs",
-    "verify:cave": "node experiments/cave-8086/verify.mjs",
-    "stage": "node stage.mjs",
-    "build:browser": "node offline/build-engine.mjs",
-    "pack:game": "npm run build:browser && npm pack ./packages/colossal-cave-1977 --ignore-scripts",
-    "offline": "node offline/build.mjs",
-    "test:offline": "npm run offline && node offline/check.mjs",
-    "test": "npm run build:browser && node --test tests/*.test.mjs",
+    "build:cave": "node colossal-cave/cave-8086/setup.mjs && node colossal-cave/stage.mjs",
+    "verify:cave": "node colossal-cave/cave-8086/verify.mjs",
+    "stage": "node colossal-cave/stage.mjs",
+    "build:browser": "node colossal-cave/offline/build-engine.mjs",
+    "pack:game": "npm run build:browser && npm pack ./colossal-cave/package --ignore-scripts",
+    "offline": "node colossal-cave/offline/build.mjs",
+    "test:offline": "npm run offline && node colossal-cave/offline/check.mjs",
+    "test": "npm run build:browser && node --test colossal-cave/tests/*.test.mjs",
     "play": "node play.mjs"
   },
   "devDependencies": {

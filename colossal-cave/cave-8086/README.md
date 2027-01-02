@@ -1,12 +1,12 @@
 # Adventure on an emulated 8086
 
-The collection runs Will Crowther’s unscored March 31, 1977 original and the 350-point expansion by Crowther and Don Woods. The DOS executable interprets commands, handles questions, reads the cave and applies the rules. JavaScript supplies DOS services. The [edition guide](../../docs/colossal-cave/README.md) distinguishes the two programs from the historical March 11 study and the earlier Classic adaptations.
+The collection runs Will Crowther’s unscored March 31, 1977 original and the 350-point expansion by Crowther and Don Woods. The DOS executable interprets commands, handles questions, reads the cave and applies the rules. JavaScript supplies DOS services. The [edition guide](../../research/colossal-cave/README.md) distinguishes the two programs from the historical March 11 study and the earlier Classic adaptations.
 
-The playable UAI engine lives in this [collection](../../packages/colossal-cave-1977/engine.mjs). After building both editions locally, run `node stage.mjs` to stage the CPU and resources for the package. Run either edition from this repository with Node.js 24. The verification harness compares the new sessions with an uninterrupted original experimental VM.
+The playable UAI engine lives in this [collection](../../colossal-cave/package/engine.mjs). After building both editions locally, run `npm run stage` to stage the CPU and resources for the package. Run either edition from this repository with Node.js 24. The verification harness compares the new sessions with an uninterrupted original experimental VM.
 
 ```powershell
-node experiments/cave-8086/play.mjs 350 --ansi
-node experiments/cave-8086/play.mjs 31 --plain
+node colossal-cave/cave-8086/play.mjs 350 --ansi
+node colossal-cave/cave-8086/play.mjs 31 --plain
 ```
 
 Answer the opening question, then try `enter`, `get lamp`, `xyzzy` and `on`. The shared terminal supplies `:help`, `:save`, `:restore`, `:restart` and `:quit`. Its checkpoint lasts for this session. Use ASCII commands. The original reader considers the first 20 characters and uses five-character words.
@@ -42,9 +42,9 @@ The [setup script](setup.mjs) downloads only missing inputs. It checks each file
 | `watcom.exe` | [Open Watcom F77 Windows x64, 2026-12-05 build](https://github.com/open-watcom/open-watcom-v2/releases/tag/2026-12-05-Build) |
 | `cpu8086.mjs` | [Dao Hai Nam’s CPU8086.js](https://github.com/daohainam/emulator-8086-js/blob/e2a2a8d256da9da899f3023e8f36fc6edeaa95bb/src/CPU8086.js) at `e2a2a8d`, unchanged bytes with a local ESM extension |
 
-One pinned CPU file suffices. A fork would add the upstream assembler, debugger and web application, which this integration does not use. Keep these inputs out of Git. See the [package contents and component notices](../../docs/colossal-cave/distribution.md) for the reviewed build.
+One pinned CPU file suffices. A fork would add the upstream assembler, debugger and web application, which this integration does not use. Keep these inputs out of Git. See the [package contents and component notices](../../research/colossal-cave/distribution.md) for the reviewed build.
 
-To work offline, populate the four cache paths in advance. Alternatively, for a manual build set `WATCOM` to an extracted toolchain containing `binnt64` and `lib286`, set `CAVE_CPU` to the matching local module and run `node experiments/cave-8086/build.mjs path/to/adv_crowther.zip path/to/adv350-pdp10.tar.gz`, then `node stage.mjs`. The manual path never downloads files. It trusts your installed compiler and verifies the other three inputs.
+To work offline, populate the four cache paths in advance. Alternatively, for a manual build set `WATCOM` to an extracted toolchain containing `binnt64` and `lib286`, set `CAVE_CPU` to the matching local module and run `node colossal-cave/cave-8086/build.mjs path/to/adv_crowther.zip path/to/adv350-pdp10.tar.gz`, then `npm run stage`. The manual path never downloads files. It trusts your installed compiler and verifies the other three inputs.
 
 Watcom uses `wfc -ml -0 -fpc -od -save cave.for`, then `wlink system dos option map file cave.obj`. The optimizer crashed on this source. With optimization disabled, both runs returned zero and reported zero source errors, four warnings for March and three for Woods. Both also printed `*ERR* CP-09 dynamic memory not freed` at compiler shutdown. Each link used a fresh object in a new build directory. Full logs and map files are local. The compiler, CPU module, source archive and generated games are excluded from Git.
 
@@ -63,4 +63,4 @@ The build captures the initialized first prompt once, including the loaded text.
 | March 31 | 208,790 bytes | 3,184 bytes |
 | 350 points | 209,842 bytes | 3,347 bytes |
 
-The [offline browser builds](../../README.md#offline-browser-playtest) also pass the [longer expeditions](../../docs/colossal-cave/README.md#offline-verification). These checks cover specific routes. No original PDP-10 transcript comparison or full coverage is claimed.
+The [offline browser builds](../../README.md#offline-browser-playtest) also pass the [longer expeditions](../../research/colossal-cave/README.md#offline-verification). These checks cover specific routes. No original PDP-10 transcript comparison or full coverage is claimed.

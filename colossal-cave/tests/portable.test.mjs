@@ -5,7 +5,7 @@ import {dirname,join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {execFileSync} from 'node:child_process'
 
-const root=join(import.meta.dirname,'../packages/colossal-cave-1977')
+const root=join(import.meta.dirname,'../package')
 const json=path=>JSON.parse(readFileSync(path))
 const pkg=json(join(root,'package.json'))
 for(const [key,file] of Object.entries(pkg.uai.listings)){

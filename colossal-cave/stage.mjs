@@ -1,8 +1,8 @@
 // Materialize locally built working copies. Redistribution review is separate.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-const root=new URL('packages/colossal-cave-1977/',import.meta.url)
-const build=new URL('./.local/cave-8086/',import.meta.url)
+const root=new URL('package/',import.meta.url)
+const build=new URL('../.local/cave-8086/',import.meta.url)
 mkdirSync(new URL('runtime/',root),{recursive:true})
 function copy(from,to) {
   const bytes=readFileSync(new URL(from,build))

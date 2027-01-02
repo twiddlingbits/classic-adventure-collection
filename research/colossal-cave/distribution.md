@@ -1,6 +1,6 @@
 # Colossal Cave package contents and notices
 
-See [input URLs and checksums](../../experiments/cave-8086/inputs.mjs) and [build notes](../../experiments/cave-8086/README.md) to reproduce the package. The credits below identify each component and the terms found in the source archives.
+See [input URLs and checksums](../../colossal-cave/cave-8086/inputs.mjs) and [build notes](../../colossal-cave/cave-8086/README.md) to reproduce the package. The credits below identify each component and the terms found in the source archives.
 
 ## Credits and evidence
 

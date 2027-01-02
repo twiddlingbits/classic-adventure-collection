@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs'
-import {createCave,engine as packaged} from '../../packages/colossal-cave-1977/engine.mjs'
+import {createCave,engine as packaged} from '../package/engine.mjs'
 
 export function files(day){
   if(day!=='31'&&day!=='350')throw Error('Choose 31 or 350')

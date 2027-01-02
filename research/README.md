@@ -1,0 +1,13 @@
+# Original adventure research
+
+Use this index for edition decisions, interpreter comparisons, sources and test evidence. Implementation work lives in the family directories [colossal-cave](../colossal-cave/) and [scott-adams](../scott-adams/).
+
+| Subject | Findings | Status |
+| --- | --- | --- |
+| [Colossal Cave](colossal-cave/README.md) | March 31 original and the Crowther and Woods 350-point expansion, [source and runtime notices](colossal-cave/distribution.md), [walkthroughs](colossal-cave/routes/) and [earlier Classic studies](colossal-cave/classic/) | Both editions tested on Node and in the browser |
+| [Scott Adams and Adventure International](scott-adams/README.md) | DAT interpreter candidates, data provenance, display behavior and a proposed UAI test plan | Evaluation only |
+| [Infocom and the Z-machine](z-machine.md) | Source releases and potential interpreters for compiled stories | Initial leads |
+
+The earlier Cave study explored expressing game logic in Classic rules. The released-game approach here builds from the Fortran sources and runs the resulting programs on an emulated CPU. The [8086 build](../colossal-cave/cave-8086/README.md) and [native Woods reference](../colossal-cave/woods-350/README.md) document how to repeat the comparison. Walkthroughs and regression fixtures contain spoilers.
+
+When evaluating a new family, record the exact input format, edition, source, terms for the engine and game separately, tested revision, remaining differences and a repeatable check. Mark an edition playable only after its recorded tests pass.

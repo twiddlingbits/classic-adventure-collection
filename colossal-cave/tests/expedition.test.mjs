@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {openGame} from 'universal-adventure-interface/node'
 
-const route=name=>readFileSync(new URL('../docs/colossal-cave/routes/'+name+'.txt',import.meta.url),'utf8').trim().split(/\r?\n/)
+const route=name=>readFileSync(new URL('../../research/colossal-cave/routes/'+name+'.txt',import.meta.url),'utf8').trim().split(/\r?\n/)
 const submit=(s,text)=>s.submit({kind:'line',text}).parts[0].text
 const game='march-31'
 const open=()=>openGame('colossal-cave-1977',{game})

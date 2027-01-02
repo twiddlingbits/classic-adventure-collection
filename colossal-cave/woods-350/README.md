@@ -1,15 +1,15 @@
 # Adventure 350 · native Fortran reference
 
-This local console build uses the Crowther and Woods 350-point PDP-10 program supplied by the owner. It runs the Fortran rules, parser and scoring with a portable console adapter. The [March editions](../../docs/colossal-cave/README.md) have different source files and no scoring.
+This local console build uses the Crowther and Woods 350-point PDP-10 program supplied by the owner. It runs the Fortran rules, parser and scoring with a portable console adapter. The [March editions](../../research/colossal-cave/README.md) have different source files and no scoring.
 
 ## Build and play
 
 Use Python 3.11 or later and GNU Fortran on a little-endian system. The tested combination was Python 3.13.14 and GNU Fortran 16.2.0 (MSYS2 UCRT64) on Windows. Supply the reviewed `adv350-pdp10.tar.gz` archive. Run from the collection root.
 
 ```powershell
-python experiments/woods-350/woods.py build ./adv350-pdp10.tar.gz
-python experiments/woods-350/woods.py verify
-python experiments/woods-350/woods.py play
+python colossal-cave/woods-350/woods.py build ./adv350-pdp10.tar.gz
+python colossal-cave/woods-350/woods.py verify
+python colossal-cave/woods-350/woods.py play
 ```
 
 If the compiler is outside PATH, append `--compiler "path/to/gfortran.exe"` to the build command. Answer `no` to skip instructions. Try `enter building`, `take lamp`, `inventory` and `score`. Answer the quit question to continue or finish.
@@ -23,7 +23,7 @@ The standalone smoke check covers instructions, travel, taking a lamp, inventory
 With the private study’s `woods.in` and `full.in` available, run the longer checks.
 
 ```powershell
-python experiments/woods-350/woods.py verify --routes .local/classic-study/reference
+python colossal-cave/woods-350/woods.py verify --routes .local/classic-study/reference
 ```
 
 The shorter route scores **81/350 in 49 turns**. The complete route scores **350/350 in 344 turns**, earning Adventurer Grandmaster. Both tests compare the entire output from the welcome question onward with digests of the earlier GNU Fortran study, folding whitespace. Five alternate endings score 330, 335, 315, 315 and 311. These checks cover the native build. The shared host, browser controls, checkpoint recovery and historical hardware fidelity need their own tests.

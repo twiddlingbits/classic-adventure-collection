@@ -27,7 +27,7 @@ if(process.argv[2]==='--worker'){
     ['north',/HALL OF MISTS/],['north',/SNAKE BARS/],['free bird',/DRIVES THE SNAKE AWAY/],
     ['west',/MANY COINS/],['get coins',/^OK$/]
   ]
-  const woods=readFileSync(new URL('../../docs/colossal-cave/routes/woods-350.txt',import.meta.url),'utf8').trim().split(/\r?\n/)
+  const woods=readFileSync(new URL('../../research/colossal-cave/routes/woods-350.txt',import.meta.url),'utf8').trim().split(/\r?\n/)
   assert.equal(woods.length,346)
   for(const day of ['31','350']){
     const route=day==='31'?march:woods.slice(0,26).map(line=>[line])

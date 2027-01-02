@@ -1,8 +1,8 @@
 node_modules/
-packages/colossal-cave-1977/browser/
+colossal-cave/package/browser/
 *.tgz
-packages/colossal-cave-1977/runtime/
-packages/colossal-cave-1977/games/*/cave.exe
-packages/colossal-cave-1977/games/*/text.dat
-packages/colossal-cave-1977/games/*/opening.json
+colossal-cave/package/runtime/
+colossal-cave/package/games/*/cave.exe
+colossal-cave/package/games/*/text.dat
+colossal-cave/package/games/*/opening.json
 .local/

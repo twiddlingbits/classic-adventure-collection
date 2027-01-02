@@ -1,8 +1,8 @@
-# Classic Adventure Collection
+# Original Adventure Collection
 
 **Draft requirements for review**
 
-See [Colossal Cave research and earlier Classic test results](docs/colossal-cave/README.md).
+See [Colossal Cave research and earlier Classic test results](research/colossal-cave/README.md).
 
 Play historical text adventures in a modern browser. A player can open a game on Take a Lantern, type the commands the original game understood, save progress and come back later. Someone who clones this repository can build and play the same collection locally.
 
@@ -21,10 +21,10 @@ These are candidates for technical and permissions review. Listing a title here 
 | Colossal Cave Adventure · original | Offer the March 31, 1977 Will Crowther program, the more recent of the two tested March builds. Credit its PDP-10 Fortran origin and identify the unscored edition. Retain the March 11 study as historical evidence. |
 | Infocom | Begin with the officially released *Zork I*, *II* and *III* sources. Compile the ZIL source and play it with a browser Z-machine interpreter. Consider other titles individually as permissions allow. |
 | Colossal Cave Adventure · 350 points | Offer the 1977 expansion by Will Crowther and Don Woods, with its own program, data, credits, listing and saves. Identify the 350-point scoring system on its card. |
-| Adventure International | Evaluate the original adventure data with a compatible interpreter for titles such as *Adventureland* and *Pirate Adventure*. Verify the terms for the specific files used. |
+| [Adventure International](research/scott-adams/README.md) | Evaluate the original adventure data with a compatible interpreter for titles such as *Adventureland* and *Pirate Adventure*. Verify the terms for the specific files used. |
 | Additional editions | Consider the 430-point *Adventure* and other games supported by the collection's interpreters. |
 
-Useful starting points include [Microsoft's Zork source release](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/), [Parchment](https://github.com/curiousdannii/parchment), the [Fortran browser port](https://github.com/minhqdao/colossal-cave-wasm), [Open Adventure](https://www.catb.org/~esr/open-adventure/history.html) and the [IF Archive's ScottFree collection](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/).
+See the [research index](research/README.md) for sources, interpreter comparisons and evaluation results.
 
 ## 3. Preservation and credits
 
@@ -74,7 +74,7 @@ Take a Lantern selects a reviewed collection revision and provides its own brand
 
 For each edition, compare the opening, ordinary commands, misunderstood input, win and loss paths, and save and restore against the source game. Exercise both desktop and phone layouts. Record which differences are intentional, which remain unresolved and what has yet to be tested.
 
-Validate the March 31 program’s 331 message rows. Play the [full 350-point route](docs/colossal-cave/routes/woods-350.txt) to Grandmaster and compare the complete normalized transcript with the native Fortran study. For both editions compare 26 consecutive [fresh-process restores](experiments/cave-8086/verify.mjs) against uninterrupted play. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
+Validate the March 31 program’s 331 message rows. Play the [full 350-point route](research/colossal-cave/routes/woods-350.txt) to Grandmaster and compare the complete normalized transcript with the native Fortran study. For both editions compare 26 consecutive [fresh-process restores](colossal-cave/cave-8086/verify.mjs) against uninterrupted play. Verify offline browser restore, correct prompt handling and rejection of the other edition’s saves. Record source changes and any known differences in timing or randomness before release.
 
 Anthony Wood’s early games belong in the separate AW Youth Adventures collection. Keep its packages, listings, regression cases and private materials out of this repository. Both collections can use the same UAI hosts.
 

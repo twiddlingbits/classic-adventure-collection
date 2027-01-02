@@ -10,8 +10,8 @@ try{
     page.on('pageerror',e=>errors.push(e.message))
     page.on('request',req=>{if(!req.url().startsWith('file:'))errors.push(req.url())})
     page.setDefaultTimeout(12000)
-    const route=name=>readFileSync(new URL('../docs/colossal-cave/routes/'+name+'.txt',import.meta.url),'utf8').trim().split(/\r?\n/)
-    await page.goto(new URL('../.local/offline/'+edition+'.html',import.meta.url).href)
+    const route=name=>readFileSync(new URL('../../research/colossal-cave/routes/'+name+'.txt',import.meta.url),'utf8').trim().split(/\r?\n/)
+    await page.goto(new URL('../../.local/offline/'+edition+'.html',import.meta.url).href)
     const original=edition==='march-31'
     assert.equal(await page.textContent('#authors'),original?'Will Crowther':'Will Crowther and Don Woods')
     assert.equal(await page.textContent('#edition'),original?'Original · March 31, 1977':'1977')
