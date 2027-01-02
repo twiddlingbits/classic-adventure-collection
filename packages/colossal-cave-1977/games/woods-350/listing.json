@@ -2,7 +2,7 @@
   "id": "colossal-cave-1977",
   "edition": "woods-350",
   "title": "Colossal Cave Adventure — 350 points",
-  "description": "Will Crowther and Don Woods’s expanded 1977 adventure, built from the PDP-10 Fortran source. Find 15 treasures and earn up to 350 points.",
+  "description": "Will Crowther and Don Woods’s expanded 1977 adventure, built from the PDP-10 Fortran source.",
   "updated": "1977",
   "engine": "colossal-cave-1977/engine",
   "entry": "cave.exe"

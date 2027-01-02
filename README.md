@@ -44,3 +44,7 @@ Run `npm run offline` after staging to produce two self-contained files, `.local
 Run `npm run test:offline` for the real-browser test. It uses Chrome or Edge on Windows. Set `CHROME_PATH` to a compatible executable elsewhere. The test disables the network, checks the original’s one-byte pause and five treasures, then plays through the expansion to 350/350 and reloads the ending. The builds remain local pending distribution review.
 
 The local staging script copies only derived resources from this repository’s experiment and prints checksums. Guest executables, data and CPU code are ignored pending distribution review. The collection has no public release. See [preservation and release requirements](REQUIREMENTS.md).
+
+## Cover illustration
+
+Both editions use the same newly generated black-and-white illustration of the opening scene. A forest road ends at a small brick building beside a stream. This is modern catalog artwork created for Take a Lantern in 2027. The historical programs and their text are unchanged. Each listing has its own companion `cover.webp`.
