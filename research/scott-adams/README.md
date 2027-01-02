@@ -12,9 +12,29 @@ The target is a portable player for the text adventure data format. Start with o
 | [ScottFree](https://www.ifarchive.org/indexes/if-archive/scott-adams/interpreters/scottfree/) | Existing implementations of the format. | Cross-check rules, display changes and command handling. |
 | [Scott Adams Adventure Compiler manual](https://www.miketaylor.org.uk/tech/advent/sac/Manual.html) | Authoring concepts including vocabulary, conditions and actions. | Use small original test scenarios to isolate rule behavior. |
 
-## Game files
+## The 1997 shareware release
 
-The [IF Archive index](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/) describes Paul David Doherty’s 1997 conversion as 17 copyrighted shareware games plus a separately identified freely distributable sampler. The game data and interpreter have separate terms. Keep the edition, source, notices and scope of permission for each file in its own record. This research does not include any of those game files.
+The [collection README, version 2.2](https://unbox.ifarchive.org/0d0llaky8n/0readme.txt) is the primary source for the release, versions and original platforms. If that viewer link changes, open [AdamsGames.zip in the IF Archive](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/), choose **View contents** and select **0readme.txt**. The November 24, 1997 entry documents the change to shareware. The archive is dated December 3.
+
+Paul David Doherty converted 17 games and a separate sampler. The README’s **Contents** identifies the game files and versions. Its **Credits** identifies the platforms that supplied the data.
+
+| Source platform | Adventure numbers and other entries | Full games |
+| --- | --- | ---: |
+| TRS-80 | 1–3, 5–7, 9–13 and Questprobe 1 | 12 |
+| Apple II | 4 and 8, plus the separate sampler | 2 |
+| TI-99/4A | 14A | 1 |
+| ZX Spectrum | 14B | 1 |
+| Commodore 64 | Questprobe 2 | 1 |
+
+For example, the first two TRS-80 conversions are Adventureland 4.16 and Pirate Adventure 4.08. Match edition numbers when comparing behavior. A TRS-80 data origin alone does not establish that the original display, prompts or machine code survived the conversion. The enhanced SAGA+ versions are outside this collection.
+
+The **Shareware Notice** allows free play and makes contributions voluntary. The games remain copyrighted. The README explicitly calls the sampler freely distributable. It does not establish rights to redistribute separate TRS-80 executables or their interpreter. Record the exact edition, notices and permitted use before including a game. This research includes no game files.
+
+## Interpreters and display
+
+[ScottFree](https://www.ifarchive.org/indexes/if-archive/scott-adams/interpreters/scottfree/) is Alan Cox’s independent C interpreter. Adams published an early BASIC listing in [December 1980 BYTE](https://www.worldradiohistory.com/Archive-Byte/80s/Byte-1980-12.pdf#page=194). Later releases used assembly. The shareware collection expects a separate interpreter.
+
+[The Digital Antiquarian](https://www.filfre.net/2011/07/a-busy-1979/) describes the later fixed room display above scrolling interaction. The [TRS-80 software index](https://willus.com/trs80/) lists Adventureland 4.16 for Model I. This is a lead for a future display comparison. [Scott19](https://github.com/voidware/scott19) is a later TRS-80 port of ScottFree, so it cannot independently establish how Adams’s original interpreter behaved.
 
 ## Signal Loom results
 
