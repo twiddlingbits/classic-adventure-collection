@@ -42,7 +42,7 @@ For a new release, update the version in the Cave package and engine, refresh th
 npm run release
 ```
 
-UAI runs the preparation checks, verifies the package and both listings and writes checksums and catalog information to `dist/`. Review the local files. After pushing that exact commit, run `npm run release -- --draft` to create a GitHub draft tagged `colossal-cave-1977-v<version>`. Check the archive, notices and checksums in [Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) before manually publishing. Update the catalog separately after verifying the published download.
+UAI runs the preparation checks, verifies the package and both listings and writes checksums and catalog information to `dist/`. Review the local files. After pushing that exact commit, run `npm run release -- --draft` to create a GitHub draft tagged `colossal-cave-1977-v<version>`. Check the archive, notices and checksums in [Releases](https://github.com/twiddlingbits/original-adventure-collection/releases) before manually publishing. The [catalog](https://github.com/twiddlingbits/universal-adventure-catalog/blob/main/docs/publishing.md) tracks the latest published release of this package. Check the resolved tag, archive and checksum against your reviewed download. All entries in `uai.listings` are included. Take a Lantern approves executable changes separately.
 
 ## Local Colossal Cave playtest
 
