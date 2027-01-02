@@ -78,3 +78,11 @@ The staging script copies the playable resources and prints checksums. Keep the 
 ## Cover illustration
 
 Both editions use the same newly generated black-and-white illustration of the opening scene. A forest road ends at a small brick building beside a stream. This is modern catalog artwork created for Take a Lantern in 2027. The historical programs and their text are unchanged. Each listing has its own companion `cover.webp`.
+
+### Collection cover styles
+
+**Cave Fine Engraving:** depict an identifiable location in detailed black-and-white pen and ink, with fine crosshatching and the character of an old exploration journal. Both Cave editions share the opening-scene cover. Example prompt: “Illustrate [verified scene] as a landscape black-ink engraving on light paper, with fine crosshatching and readable focal shapes. No text, logos, UI or invented story details.”
+
+**Scott Adams Storybook Gray Wash:** use the shared [pirate-island illustration](scott-adams/art/cover.webp) for this collection's Scott Adams listings. It is modern generated art inspired by a pirate adventure, rather than historical cover art or an illustration of every game. Its style uses playful, rounded storybook forms, soft gray ink washes and restrained detail. Example prompt: “Illustrate [verified adventure scene] in a vintage monochrome storybook style, with expressive forms and soft gray ink washes, composed to read at thumbnail size. No lettering, logos, UI or invented game details.”
+
+For either style, compose a 16:9 landscape source, preferably at least 1600 × 900, keeping important features away from the edges; export optimized `cover.webp` at the catalog's recommended 768 × 432 and at most 200 KB. Record provenance, keep useful prompts or references when they help future work, and preserve existing historical artwork when appropriate. Listing descriptions should be inviting, accurate and spoiler-free, about 15–30 words as guidance rather than a strict limit; avoid repeating metadata.

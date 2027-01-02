@@ -8,6 +8,8 @@ Use the [engine package guide](pack/README.md) for Node and browser builds. The 
 
 For [combined local review](../README.md#prepare-the-collection-for-local-review), point `UAI_SCOTTFREE_PACKAGE` at the generated project’s `node_modules/scott-free` directory. The publisher reads each `uai.listings` key from that package. A selector such as `adv01` resolves to `./games/adv01/listing.json`. Put the DAT named by `entry` in the same folder. The name must be a simple filename ending in `.dat`. An optional `cover.webp` goes beside it. Supply accurate IDs, edition names, titles and dates. Keep the standalone input’s `scott-free/engine` identifier. The collection writes `original-adventure-collection/scott-free` into its own listings.
 
+For the approved shared cover, copy [the collection's generated pirate-island illustration](art/cover.webp) as `cover.webp` beside each supplied Scott Adams listing when preparing the private input. The publisher copies supplied covers into the output; merely adding this source file to the repository does not populate existing packages. The image is a modern interpretation, not historical game artwork. See the [collection style recipes](../README.md#collection-cover-styles).
+
 Keep the reviewed [engine build](pack/README.md), corresponding source, GPL and notices together. When the interpreter changes, review the [publisher’s pinned files](../publisher/prepare.mjs) before updating their digest. The digest covers each sorted relative path, byte length and contents. It excludes the variable game listings and data. A successful local build grants no redistribution rights.
 
 ## Run the tests
