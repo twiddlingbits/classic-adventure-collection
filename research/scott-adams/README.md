@@ -20,7 +20,7 @@ The target is a portable player for the text adventure data format. Start with o
 
 ## Original publication years
 
-Each listing's `published` year describes the first known release of the game. The sampler has its own date. Some titles circulated before Adventure International used its own imprint. The 1997 collection keeps its own `updated` year and edition identity.
+Each listing's `originalPublishedYear` year describes the first known release of the game. The sampler has its own date. Some titles circulated before Adventure International used its own imprint. The 1997 collection keeps its own `updated` year and edition identity.
 
 | Year | Games and sources |
 | --- | --- |

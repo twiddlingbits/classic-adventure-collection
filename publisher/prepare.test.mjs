@@ -33,7 +33,7 @@ test('assemble a reviewed ScottFree package without running its scripts',t=>{
   writeFileSync(join(tmp,'games/relay/extra.dat'),'Unlisted')
   set(launch,{...listing,id:'voodoo-castle',edition:'shareware',updated:'1997'})
   const dated=JSON.parse(assemble(tmp).get('scott-free/'+launch))
-  assert.equal(dated.published,'1979')
+  assert.equal(dated.originalPublishedYear,'1979')
   assert.equal(dated.updated,'1997')
   assert.equal(dated.edition,'shareware')
   set(launch,listing)

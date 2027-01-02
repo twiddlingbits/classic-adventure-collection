@@ -106,7 +106,7 @@ export function assemble(directory){
         !reserved.test(listing.entry),'Expected a DAT basename')
       listings[selector]='./'+family+'/'+path
       if(!cave&&listing.edition==='shareware'&&publishedYears.has(listing.id))
-        listing.published=publishedYears.get(listing.id)
+        listing.originalPublishedYear=publishedYears.get(listing.id)
       add(family+'/'+path,json({...listing,engine}))
       const resources=cave?[listing.entry,'text.dat','opening.json']:[listing.entry]
       if(cave||existsSync(join(root,folder,'cover.webp')))resources.push('cover.webp')

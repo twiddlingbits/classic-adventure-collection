@@ -13,7 +13,7 @@ The next planned family is Infocom. The [Z-machine notes](research/z-machine.md)
 
 ## Edition dates
 
-For Scott Adams games, `published` gives the [original publication year](research/scott-adams/README.md#original-publication-years). The shareware collection keeps `updated` set to `1997`.
+For Scott Adams games, `originalPublishedYear` gives the [original publication year](research/scott-adams/README.md#original-publication-years). The shareware collection keeps `updated` set to `1997`.
 
 Set `updated` in the edition’s `listing.json` when its playable source or in-game media changes. Use a calendar date, or just the year or year and month if that is all the evidence supports. Use March 31, 1977 for [Will Crowther’s unscored original](colossal-cave/package/games/march-31/listing.json) and 1977 for [the 350-point expansion by Will Crowther and Don Woods](colossal-cave/package/games/woods-350/listing.json). Rebuilding, porting the interpreter and repackaging leave them unchanged. Keep the edition identity stable.
 
