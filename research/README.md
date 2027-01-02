@@ -2,7 +2,7 @@
 
 Use this index for edition decisions, interpreter comparisons, sources and test evidence. Implementation work lives in the family directories [colossal-cave](../colossal-cave/) and [scott-adams](../scott-adams/).
 
-A fresh clone includes the [Cave Fortran and data](colossal-cave/sources/README.md) and [Scott Adams game databases](scott-adams/sources/README.md). Run `sha256sum -c SHA256SUMS` in each source directory to check the files.
+A fresh clone includes the [Cave Fortran and data](colossal-cave/sources/README.md), [Scott Adams game databases](scott-adams/sources/README.md) and [ScottFree source archive](scott-adams/sources/README.md#scottfree-114). Run `sha256sum -c SHA256SUMS` in each source directory to check the files.
 
 | Subject | Findings | Status |
 | --- | --- | --- |

@@ -17,7 +17,7 @@ Each engine declares its display name once in the released package's `uai.engine
 
 - **Colossal Cave Adventure.** [Will Crowther’s 1977 Fortran and the 350-point expansion with Don Woods](research/colossal-cave/sources/README.md) come from the [Interactive Fiction Archive](https://www.ifarchive.org/indexes/if-archive/games/source/).
 - **Scott Adams and Adventure International.** [The 18 game databases](research/scott-adams/sources/README.md) come from Paul David Doherty’s [1997 conversions](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/).
-- **ScottFree.** Alan Cox wrote the [interpreter](https://deb.debian.org/debian/pool/main/s/scottfree/). Our [WebAssembly build and curses adapter](scott-adams/wasm/README.md) use version 1.14.
+- **ScottFree.** The [original ScottFree 1.14 source](research/scott-adams/sources/README.md#scottfree-114) by Alan Cox comes from [Debian’s upstream archive](https://deb.debian.org/debian/pool/main/s/scottfree/). Our [WebAssembly build and curses adapter](scott-adams/wasm/README.md) work on a separate copy.
 
 Both source directories include per-file SHA-256 checksums. See the [research index](research/README.md) for edition history, comparisons and source notices.
 

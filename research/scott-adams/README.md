@@ -6,7 +6,7 @@ We selected ScottFree 1.14 compiled to WebAssembly. See the [playtest and TRS-80
 
 ## Game files and interpreter source
 
-The [game databases](sources/README.md) are in Git with their credits and checksums. The [collection release](https://github.com/twiddlingbits/original-adventure-collection/releases/latest) includes the converted games and the source for the independent player. Download the attached package and inspect `package/scott-free/` inside it. GitHub’s automatic source ZIP omits these release inputs.
+The [game databases](sources/README.md) and [ScottFree source archive](sources/README.md#scottfree-114) are in Git with their credits and checksums. The [collection release](https://github.com/twiddlingbits/original-adventure-collection/releases/latest) includes the converted games and the source for the independent player. Download the attached package and inspect `package/scott-free/` inside it. The attached package includes the generated C used for that release.
 
 | Path in the package | Contents |
 | --- | --- |

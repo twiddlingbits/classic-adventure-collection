@@ -17,7 +17,7 @@ The first test uses the UAI session API. It checks the messages, turn count, inp
 
 ## Reproduce the independent observations
 
-The reference run used the unmodified [Debian upstream source archive](https://deb.debian.org/debian/pool/main/s/scottfree/scottfree_1.14.orig.tar.gz) and [Tiny C Compiler 0.9.27 for Windows x64](https://download.savannah.gnu.org/releases/tinycc/tcc-0.9.27-win64-bin.zip). Check the archive digests before unpacking into a separate temporary directory. Neither archive belongs in the repository.
+The reference run used the unmodified [Debian upstream source archive](https://deb.debian.org/debian/pool/main/s/scottfree/scottfree_1.14.orig.tar.gz) and [Tiny C Compiler 0.9.27 for Windows x64](https://download.savannah.gnu.org/releases/tinycc/tcc-0.9.27-win64-bin.zip). Check the archive digests before unpacking into a separate temporary directory. Use the [tracked ScottFree archive](../../research/scott-adams/sources/scottfree_1.14.orig.tar.gz). Keep the compiler outside Git.
 
 | Input | SHA-256 |
 | --- | --- |

@@ -10,7 +10,7 @@ The named export `engine` is identical in Node and the browser. A host can use t
 
 ## Build the local candidate
 
-Use Node 24, npm 11, esbuild 0.28.2 and the full [Zig 0.14.1 distribution](https://ziglang.org/download/). Place Zig on PATH or set `ZIG` to its executable. From the collection root with its development dependencies installed, supply an independently extracted [ScottFree 1.14 source archive](https://deb.debian.org/debian/pool/main/s/scottfree/scottfree_1.14.orig.tar.gz), SHA-256 `13117ab3023245a095186ad769c4feffa45c4c3c0e891d9d738bcae87d995ddb`.
+Use Node 24, npm 11, esbuild 0.28.2 and the full [Zig 0.14.1 distribution](https://ziglang.org/download/). Place Zig on PATH or set `ZIG` to its executable. From the collection root with its development dependencies installed, extract the [tracked ScottFree 1.14 source archive](https://github.com/twiddlingbits/original-adventure-collection/blob/main/research/scott-adams/sources/scottfree_1.14.orig.tar.gz), SHA-256 `13117ab3023245a095186ad769c4feffa45c4c3c0e891d9d738bcae87d995ddb`.
 
 ```sh
 node scott-adams/pack/build.mjs /path/to/scottfree-1.14.orig

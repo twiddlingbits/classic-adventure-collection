@@ -3,3 +3,4 @@
 research/colossal-cave/sources/crowther/* -text
 research/colossal-cave/sources/adv350-pdp10/* -text
 research/scott-adams/sources/*.dat -text
+research/scott-adams/sources/*.tar.gz binary

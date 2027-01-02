@@ -6,10 +6,12 @@ The local UAI player uses the same ScottFree WebAssembly module in Node and Chro
 
 Use the [collection setup](../../README.md) with Chrome. Install Zig 0.14.1 or point the environment variable `ZIG` at its executable. This version of `zig cc` invokes Clang 19.1.7. It supplies the WebAssembly linker and C library.
 
-Obtain the [ScottFree 1.14 source archive](https://deb.debian.org/debian/pool/main/s/scottfree/scottfree_1.14.orig.tar.gz) separately and verify the [archive checksum](../oracle/README.md#reproduce-the-independent-observations). The [GitHub mirror](https://github.com/dcsch/scottfree/tree/06e5ce0a064ddf99bb63efad154f7d4d710d5d17) has the same ScottCurses.c. Run from the collection root.
+Verify the [ScottFree 1.14 source archive](../../research/scott-adams/sources/README.md#scottfree-114) against [SHA256SUMS](../../research/scott-adams/sources/SHA256SUMS) before extracting it. The [GitHub mirror](https://github.com/dcsch/scottfree/tree/06e5ce0a064ddf99bb63efad154f7d4d710d5d17) has the same ScottCurses.c. Run from the collection root.
 
 ```sh
-node scott-adams/wasm/build.mjs /path/to/scottfree-1.14.orig
+node -e "require('node:fs').mkdirSync('.local', {recursive:true})"
+tar -xzf research/scott-adams/sources/scottfree_1.14.orig.tar.gz -C .local
+node scott-adams/wasm/build.mjs .local/scottfree-1.14.orig
 npm run test:scott:wasm
 node scott-adams/wasm/check.mjs --preview
 ```
@@ -39,4 +41,4 @@ The [build script](build.mjs) verifies both upstream input hashes. It generates 
 
 The [UAI session](session.mjs) creates a fresh instance for each operation, restoring fields and both windows. This avoids replaying earlier commands. Asking the interpreter to redraw the room on restore changed the visible room during the darkness test. Preserving the displayed window fixed that discrepancy. Checkpoints include the game ID, edition and data digest, interpreter state, current room display and visible scrollback. The test starts with seed 99 for reproducibility. The 1997 Buckaroo Banzai conversion has an offstage item in slot 50 beyond its 35 rooms. Only that exact digest accepts the extra location.
 
-ScottFree 1.14 is licensed under GPL version 2 or later per the upstream C header. This repository tracks our adapter, tests and the [separate game databases](../../research/scott-adams/sources/README.md). The original code, generated source and WebAssembly binary remain outside Git. Review the applicable source, license and notice obligations before distributing a combined build. Game permissions are separate. This local harness does not import native saves or support arbitrary data.
+ScottFree 1.14 is licensed under GPL version 2 or later per the upstream C header. This repository tracks our adapter, tests and the [separate game databases](../../research/scott-adams/sources/README.md). Git preserves the original archive. Generated C and WebAssembly remain outside Git. Review the applicable source, license and notice obligations before distributing a combined build. Game permissions are separate. This local harness does not import native saves or support arbitrary data.
