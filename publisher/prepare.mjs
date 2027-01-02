@@ -54,7 +54,7 @@ const publishedYears=new Map([
   ['savage-island-part-ii','1981'],
   ['the-golden-voyage','1981'],
   ['sorcerer-of-claymorgue-castle','1983'],
-  ['return-to-pirates-isle','1984'],
+  ['return-to-pirates-isle','1983'],
   ['buckaroo-banzai','1984'],
   ['the-hulk','1984'],
   ['spiderman','1984']
@@ -110,7 +110,11 @@ export function assemble(directory){
       add(family+'/'+path,json({...listing,engine}))
       const resources=cave?[listing.entry,'text.dat','opening.json']:[listing.entry]
       if(cave||existsSync(join(root,folder,'cover.webp')))resources.push('cover.webp')
-      else add(family+'/'+folder+'cover.webp',file(repo,'scott-adams/art/cover.webp'))
+      else {
+        const art='scott-adams/art/'+listing.id+'.webp'
+        const cover=listing.edition==='shareware'&&existsSync(join(repo,art))?art:'scott-adams/art/cover.webp'
+        add(family+'/'+folder+'cover.webp',file(repo,cover))
+      }
       for(const item of resources)add(family+'/'+folder+item,file(root,folder+item,/\.dat$/i.test(item)&&!cave?65536:4*1024*1024))
     }
   }

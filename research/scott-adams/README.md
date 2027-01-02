@@ -42,7 +42,8 @@ Each listing's `originalPublishedYear` gives the first known release of the game
 | 1980 | [Ghost Town and Savage Island, Part I](https://www.filfre.net/2011/08/a-busy-1980/). |
 | 1981 | [Savage Island, Part II and The Golden Voyage](https://www.filfre.net/2012/08/saga/). |
 | 1983 | [Sorcerer of Claymorgue Castle](https://www.lcurtisboyle.com/nitros9/adventure13_thesorcererofclaymorgue.html). A [November 1983 advertisement](https://bbcmicro.co.uk/game.php?id=1733) predates the 1984 BBC Micro version. |
-| 1984 | [Return to Pirate's Isle](https://4apedia.com/index.php?title=Return_to_Pirate%27s_Isle), [Buckaroo Banzai](https://www.mobygames.com/game/22352/the-adventures-of-buckaroo-banzai-across-the-eighth-dimension/) and [both Questprobe games, The Hulk and Spider-Man](https://ifdb.org/search?searchfor=series%3AQuestprobe). For Return to Pirate's Isle, the [TI cartridge record](https://www.videogamehouse.net/gamemain/cartsnr/rpiratesisle/) dates release to early 1984, although [MobyGames lists 1983](https://www.mobygames.com/game/29339/return-to-pirates-isle/). |
+| 1983 | [Return to Pirate's Isle](https://www.mobygames.com/game/29339/return-to-pirates-isle/). The [TI manual](https://www.blunham.com/Misc/Texas/Modules-SmallDocs/ReturnToPiratesIsle.pdf) carries a 1983 copyright. A [December 4, 1983 report](https://vgpavilion.com/mags/1983/12/04egh/pages/19831204-egh.pdf#page=2) describes the game in its coverage of the TI Christmas catalog. We use 1983 as the best estimate of first publication. The [TI cartridge record](https://www.videogamehouse.net/gamemain/cartsnr/rpiratesisle/) gives the first quarter of 1984. |
+| 1984 | [Buckaroo Banzai](https://www.mobygames.com/game/22352/the-adventures-of-buckaroo-banzai-across-the-eighth-dimension/) and [both Questprobe games, The Hulk and Spider-Man](https://ifdb.org/search?searchfor=series%3AQuestprobe). |
 
 ## The 1997 shareware release
 
