@@ -13,6 +13,14 @@ The next planned family is Infocom. The [Z-machine notes](research/z-machine.md)
 
 Each engine declares its display name once in the released package's `uai.engines` object, keyed by the exact export (`./cave` or `./scott-free`). Readers can display these names without loading an interpreter.
 
+## Sources and credits
+
+- **Colossal Cave Adventure.** [Will Crowther’s 1977 Fortran and the 350-point expansion with Don Woods](research/colossal-cave/sources/README.md) come from the [Interactive Fiction Archive](https://www.ifarchive.org/indexes/if-archive/games/source/).
+- **Scott Adams and Adventure International.** [The 18 game databases](research/scott-adams/sources/README.md) come from Paul David Doherty’s [1997 conversions](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/).
+- **ScottFree.** Alan Cox wrote the [interpreter](https://deb.debian.org/debian/pool/main/s/scottfree/). Our [WebAssembly build and curses adapter](scott-adams/wasm/README.md) use version 1.14.
+
+Both source directories include per-file SHA-256 checksums. See the [research index](research/README.md) for edition history, comparisons and source notices.
+
 ## Edition dates
 
 For Scott Adams games, `originalPublishedYear` gives the [original publication year](research/scott-adams/README.md#original-publication-years). The shareware collection keeps `updated` set to `1997`.
@@ -32,7 +40,7 @@ The first command downloads about 102 MB on a cold build. It checks the compiler
 
 ## Prepare the collection for local review
 
-Build the two Cave editions as described above. Use Node.js 24, npm 11 and a reviewed local ScottFree package with its own game listings. See [preparing the ScottFree input](scott-adams/README.md#package-and-play-locally). Keep the input package and game files outside Git.
+Build the two Cave editions as described above. Use Node.js 24, npm 11 and a reviewed local ScottFree package with its own game listings. See [preparing the ScottFree input](scott-adams/README.md#package-and-play-locally). Keep the prepared input package outside Git. The verified DAT files are available in the [research collection](research/scott-adams/sources/README.md).
 
 ```powershell
 npm ci --ignore-scripts
@@ -78,7 +86,7 @@ Run `npm run offline` after staging to produce two self-contained files, `.local
 
 Run `npm run test:offline` for the real-browser test. It uses Chrome or Edge on Windows. Set `CHROME_PATH` to a compatible executable elsewhere. The test disables the network, checks the original’s one-byte pause and five treasures, then plays through the expansion to 350/350 and reloads the ending.
 
-The staging script copies the playable resources and prints checksums. Keep the guest executables, data and CPU code out of Git. See the [Node and browser builds and component notices](research/colossal-cave/distribution.md) and the [preservation and release requirements](REQUIREMENTS.md).
+The staging script copies the playable resources and prints checksums. Keep the guest executables, generated data and CPU code out of Git. See the [Node and browser builds and component notices](research/colossal-cave/distribution.md) and the [preservation and release requirements](REQUIREMENTS.md).
 
 ## Cover illustration
 

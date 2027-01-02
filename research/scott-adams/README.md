@@ -4,6 +4,19 @@
 
 We selected ScottFree 1.14 compiled to WebAssembly. See the [playtest and TRS-80 comparison](trs80-comparison.md) for the input versions, measured differences and scope. The JavaScript VM remains a diagnostic reference.
 
+## Game files and interpreter source
+
+The [game databases](sources/README.md) are in Git with their credits and checksums. The [collection release](https://github.com/twiddlingbits/original-adventure-collection/releases/latest) includes the converted games and the source for the independent player. Download the attached package and inspect `package/scott-free/` inside it. GitHub’s automatic source ZIP omits these release inputs.
+
+| Path in the package | Contents |
+| --- | --- |
+| `games/<id>/<id>.dat` | The vocabulary, actions, locations, objects and messages for 17 games and one sampler |
+| `source/upstream/ScottCurses.c` and `Scott.h` | Alan Cox’s ScottFree 1.14 interpreter |
+| `source/generated/trial.c` | C prepared for the WebAssembly build |
+| `source/scott-adams/wasm/` | Build script, compatibility headers and session adapter |
+
+The [build script](../../scott-adams/wasm/build.mjs) verifies the original C and header before adapting a copy. The [curses layer](../../scott-adams/wasm/shim.h) draws both windows into the UAI screen. The [bridge](../../scott-adams/wasm/bridge.h) connects the interpreter to the host. The game databases come from the [1997 conversion](#the-1997-shareware-release). The collection does not contain Scott Adams’s original TRS-80 interpreter source or his original authoring files.
+
 ## Findings from the interpreter review
 
 Read the [independent implementation assessment](engine-assessment.md) for tradeoffs between the existing TypeScript VM, a portable JavaScript interpreter and C compiled to WebAssembly.
@@ -20,7 +33,7 @@ The target is a portable player for the text adventure data format. Start with o
 
 ## Original publication years
 
-Each listing's `originalPublishedYear` year describes the first known release of the game. The sampler has its own date. Some titles circulated before Adventure International used its own imprint. The 1997 collection keeps its own `updated` year and edition identity.
+Each listing's `originalPublishedYear` gives the first known release of the game. The sampler has its own date. Some titles circulated before Adventure International used its own imprint. The 1997 collection keeps its own `updated` year and edition identity.
 
 | Year | Games and sources |
 | --- | --- |
@@ -47,7 +60,7 @@ Paul David Doherty converted 17 games and a separate sampler. The README’s **C
 
 For example, the first two TRS-80 conversions are Adventureland 4.16 and Pirate Adventure 4.08. Match edition numbers when comparing behavior. A TRS-80 data origin alone does not establish that the original display, prompts or machine code survived the conversion. The enhanced SAGA+ versions are outside this collection.
 
-The **Shareware Notice** allows free play and makes contributions voluntary. The games remain copyrighted. The README explicitly calls the sampler freely distributable. It does not establish rights to redistribute separate TRS-80 executables or their interpreter. Record the exact edition, notices and permitted use before including a game. This research includes no game files.
+The **Shareware Notice** allows free play and makes contributions voluntary. The games remain copyrighted. The README explicitly calls the sampler freely distributable. It does not establish rights to redistribute separate TRS-80 executables or their interpreter. Record the exact edition, notices and permitted use before including a game.
 
 ## Interpreters and display
 

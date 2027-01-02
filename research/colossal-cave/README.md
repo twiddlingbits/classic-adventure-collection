@@ -6,13 +6,17 @@ There are two lines of work. The current collection runs the March 31 original a
 | --- | --- | --- |
 | Crowther, March 31, 1977 | Playable [original](../../colossal-cave/package/games/march-31/listing.json) | 331 message records, 26 cold resumes, five treasures returned, no scoring |
 | Crowther and Woods, 1977 | Playable [350-point expansion](../../colossal-cave/package/games/woods-350/listing.json) | 26 cold resumes, 15 treasures, 350/350 in 344 counted turns |
-| Crowther, March 11, 1977 | Earlier 8086 study, superseded on the shelf by March 31 | 331 message records, 26 cold resumes, five treasures returned |
+| Crowther, March 11, 1977 | Earlier 8086 study, the catalog uses March 31 | 331 message records, 26 cold resumes, five treasures returned |
 | Original Cave | March 11 Classic rules adaptation | [Expedition](classic/colossal-cave-original/tests/expedition.case.json) and [comparison report](classic/build-plans/03e-colossal-cave/RESULTS.md) |
 | Crowther and Woods, 350 points | Classic rules adaptation | [Grandmaster replay](classic/colossal-cave-350/tests/grandmaster.case.json) and [350-point report](classic/build-plans/03e-colossal-cave/RESULTS.md#woods-350-point-edition) |
 
 The last two rows preserve earlier work. Neither is a current UAI package. The 350-point result does not apply to the March games. The commercial TRS-80 Microsoft Adventure is a separate implementation.
 
 Other historical leads include the [Fortran browser port](https://github.com/minhqdao/colossal-cave-wasm) and [Open Adventure](https://www.catb.org/~esr/open-adventure/history.html). Neither is the executable used for these editions.
+
+## Historical source files
+
+The [source directory](sources/README.md) contains the original dated Fortran and data files from Crowther and the Crowther/Woods expansion. It includes the upstream archive references, credits and checksums. The build still checks the original archives independently.
 
 ## Play the two editions
 
@@ -53,4 +57,4 @@ Start with the [original plan](classic/build-plans/03e-colossal-cave/PLAN.md) an
 
 The [source manifest](classic/sources.json) records 21 plans, results and decisions plus 22 JSON replay and mapping files taken from the [December 23, 2026 pre-split tree](https://github.com/twiddlingbits/ai-adventure-kit/tree/5b0ad27b22d87d4160f2c8d3199efa1697151b23). Hashes describe the original Git blobs’ content. Markdown links now resolve within this collection or to the pinned source tree. Historical commands, paths, prompts and release plans in those documents describe the old checkout. They are not setup steps for this repository. The Classic runtime and adventure definitions remain in Git history. No earlier Classic playtest figures were rerun against a modern kit here.
 
-The private GNU Fortran study notes, four original input scripts and compiler details were also recovered under the ignored `.local/classic-study/` directory. Keep private working files and original archives out of releases. The historical comparison used a simulated clock for Woods and a deterministic replacement random routine for March. See the [build and preservation requirements](../../REQUIREMENTS.md) before distributing anything.
+The private GNU Fortran study notes, four original input scripts and compiler details were also recovered under the ignored `.local/classic-study/` directory. The local research copy under `sources/classic-study/` includes the earlier comparison scripts and adapted Fortran files. Its historical commands refer to the former development checkout. Keep private working files and original archives out of releases. The historical comparison used a simulated clock for Woods and a deterministic replacement random routine for March. See the [build and preservation requirements](../../REQUIREMENTS.md) before distributing anything.

@@ -2,6 +2,8 @@
 
 Use this index for edition decisions, interpreter comparisons, sources and test evidence. Implementation work lives in the family directories [colossal-cave](../colossal-cave/) and [scott-adams](../scott-adams/).
 
+A fresh clone includes the [Cave Fortran and data](colossal-cave/sources/README.md) and [Scott Adams game databases](scott-adams/sources/README.md). Run `sha256sum -c SHA256SUMS` in each source directory to check the files.
+
 | Subject | Findings | Status |
 | --- | --- | --- |
 | [Colossal Cave](colossal-cave/README.md) | March 31 original and the Crowther and Woods 350-point expansion, [source and runtime notices](colossal-cave/distribution.md), [walkthroughs](colossal-cave/routes/) and [earlier Classic studies](colossal-cave/classic/) | Both editions tested on Node and in the browser |

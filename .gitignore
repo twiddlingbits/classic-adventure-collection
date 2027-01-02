@@ -7,3 +7,6 @@ colossal-cave/package/games/*/cave.exe
 colossal-cave/package/games/*/text.dat
 colossal-cave/package/games/*/opening.json
 .local/
+/research/colossal-cave/sources/adv_crowther.zip
+/research/colossal-cave/sources/crowther/f77/
+/research/colossal-cave/sources/classic-study/

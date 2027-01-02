@@ -1,4 +1,4 @@
-// Local compatibility test only. No download, game files or archive in this repository.
+// Local compatibility check using the 1997 DAT files and their original README.
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'

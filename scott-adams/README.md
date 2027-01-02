@@ -1,10 +1,10 @@
 # Scott Adams adventures with ScottFree
 
-The [ScottFree WebAssembly player](wasm/README.md) runs reviewed text DAT files through UAI in Node and Chrome. The player uses ScottFree’s 64 × 24 terminal display. See the [TRS-80 screen comparison](../research/scott-adams/trs80-comparison.md) for the 13 overlapping editions. The repository contains two original diagnostic adventures. All historical game files stay outside Git.
+The [ScottFree WebAssembly player](wasm/README.md) runs reviewed text DAT files through UAI in Node and Chrome. The player uses ScottFree’s 64 × 24 terminal display. See the [TRS-80 screen comparison](../research/scott-adams/trs80-comparison.md) for the 13 overlapping editions. The repository contains two original diagnostic adventures. The [1997 DAT files](../research/scott-adams/sources/README.md) are preserved alongside their checksums and source credits.
 
 ## Package and play locally
 
-Use the [engine package guide](pack/README.md) for Node and browser builds. The [local preview helper](preview-project.mjs) checks the archive digest and prepares a private project under .local from separately supplied DAT files. Its command is `node scott-adams/preview-project.mjs <data-directory> <engine-tgz> <sha256>`. Keep the generated directory outside Git.
+Use the [engine package guide](pack/README.md) for Node and browser builds. The [local preview helper](preview-project.mjs) checks the archive digest and prepares a private project under .local from the DAT files and the original `0readme.txt`. To use the tracked files, copy them into a temporary directory with the [collection README](https://unbox.ifarchive.org/0d0llaky8n/0readme.txt) and preserve its original bytes. Its command is `node scott-adams/preview-project.mjs <data-directory> <engine-tgz> <sha256>`. Keep the generated directory outside Git.
 
 For [combined local review](../README.md#prepare-the-collection-for-local-review), point `UAI_SCOTTFREE_PACKAGE` at the generated project’s `node_modules/scott-free` directory. The publisher reads each `uai.listings` key from that package. A selector such as `adv01` resolves to `./games/adv01/listing.json`. Put the DAT named by `entry` in the same folder. The name must be a simple filename ending in `.dat`. An optional `cover.webp` goes beside it. Supply accurate IDs, edition names, titles and dates. Keep the standalone input’s `scott-free/engine` identifier. The collection writes `original-adventure-collection/scott-free` into its own listings.
 

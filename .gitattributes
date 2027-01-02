@@ -1,1 +1,5 @@
 * text=auto eol=lf
+# Preserve the historical files exactly, including original line endings.
+research/colossal-cave/sources/crowther/* -text
+research/colossal-cave/sources/adv350-pdp10/* -text
+research/scott-adams/sources/*.dat -text
