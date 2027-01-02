@@ -11,6 +11,8 @@ Play 17 Scott Adams adventures and one sampler with ScottFree, or choose between
 
 The next planned family is Infocom. The [Z-machine notes](research/z-machine.md) cover the available interpreters.
 
+Each engine declares its display name once in the released package's `uai.engines` object, keyed by the exact export (`./cave` or `./scott-free`). Readers can display these names without loading an interpreter.
+
 ## Edition dates
 
 For Scott Adams games, `originalPublishedYear` gives the [original publication year](research/scott-adams/README.md#original-publication-years). The shareware collection keeps `updated` set to `1997`.

@@ -118,7 +118,8 @@ export function assemble(directory){
   add('scott-free/source/bind-engine.mjs',file(repo,'publisher/bind-engine.mjs'))
   add('README.md',file(repo,'publisher/README.md'))
   const imports={'#codec':{browser:'./cave/browser-codec.mjs',default:'./cave/codec.mjs'}}
-  add('package.json',json({name,version,private:true,type:'module',imports,exports,uai:{listings}}))
+  const engines={'./cave':{displayName:'Colossal Cave 8086'},'./scott-free':{displayName:'ScottFree'}}
+  add('package.json',json({name,version,private:true,type:'module',imports,exports,uai:{listings,engines}}))
   return result
 }
 
