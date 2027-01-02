@@ -97,10 +97,18 @@ Both editions use the same newly generated black-and-white illustration of the o
 
 ### Collection cover styles
 
-**Infocom scratchboard.** The [three Zork illustrations](infocom/art/) use fine white strokes on dark backgrounds. These are new AI-generated cover illustrations for the collection. The historical story files and their original in-game text are unchanged.
+**Infocom scratchboard.** Use the [three Zork covers](infocom/art/) as a starting point. Choose a scene a player would recognize, like the mailbox outside the white house in Zork I or the lantern at the foot of the stairs in Zork III. Give it the atmosphere of an early fantasy adventure. Bold cuts of ivory against deep black shadows should carry the image at card size. Use fine carved lines and restrained gray stippling for texture.
+
+Try a prompt like “Create an original black-and-ivory scratchboard engraving of [scene from the game]. Give the main subject a clear silhouette against deep shadows. Use bold carved lines and sparse gray stippling. Compose a 16:9 landscape without lettering, titles, logos or borders.”
+
+The Zork covers are new AI-generated illustrations for this collection. The original story files and in-game text are unchanged.
 
 **Cave Fine Engraving:** depict an identifiable location in detailed black-and-white pen and ink, with fine crosshatching and the character of an old exploration journal. Both Cave editions share the opening-scene cover. Example prompt: “Illustrate [verified scene] as a landscape black-ink engraving on light paper, with fine crosshatching and readable focal shapes. No text, logos, UI or invented story details.”
 
 **Scott Adams Storybook Gray Wash:** each of the 18 listings has its own [game illustration](scott-adams/art/). These modern, AI-generated illustrations were created for Take a Lantern in 2027. The style uses playful, rounded storybook forms, soft gray ink washes and restrained detail. Example prompt: “Illustrate [verified adventure scene] in a vintage monochrome storybook style, with expressive forms and soft gray ink washes, composed to read at thumbnail size. No lettering, logos, UI or invented game details.”
 
-For either style, compose a 16:9 landscape source, preferably at least 1600 × 900, keeping important features away from the edges; export optimized `cover.webp` at the catalog's recommended 768 × 432 and at most 200 KB. Record provenance, keep useful prompts or references when they help future work, and preserve existing historical artwork when appropriate. Listing descriptions should be inviting, accurate and spoiler-free, about 15–30 words as guidance rather than a strict limit; avoid repeating metadata.
+For all three styles, compose a 16:9 landscape, preferably at least 1600 × 900. Keep important features away from the edges. For current Take a Lantern cards, export `cover.webp` at 768 × 432 and at most 200 KB. Check that the scene still reads at card size.
+
+Record the source of each illustration and check permission to use it. Keep useful prompts or references when they help future work. Preserve existing historical artwork when appropriate.
+
+Aim for an inviting, accurate, spoiler-free description in about 15–30 words. Use more or fewer if the story calls for it. Leave out details already shown on the card.
