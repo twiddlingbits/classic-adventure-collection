@@ -2,6 +2,10 @@
 
 The [ScottFree WebAssembly player](wasm/README.md) runs reviewed text DAT files through UAI in Node and Chrome. The player uses ScottFree’s 64 × 24 terminal display. See the [TRS-80 screen comparison](../research/scott-adams/trs80-comparison.md) for the 13 overlapping editions. The repository contains two original diagnostic adventures. All historical game files stay outside Git.
 
+## Package and play locally
+
+Use the [engine package guide](pack/README.md) for Node and browser builds. The [local preview helper](preview-project.mjs) checks the archive digest and prepares a private project under .local from separately supplied DAT files. Its command is `node scott-adams/preview-project.mjs <data-directory> <engine-tgz> <sha256>`. Keep the generated directory out of releases.
+
 ## Run the tests
 
 Use Node 24, the built UAI sibling checkout and the collection’s npm dependencies. From the collection root, run `npm run test:scott` with Chrome installed.

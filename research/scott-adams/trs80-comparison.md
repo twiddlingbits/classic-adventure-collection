@@ -63,3 +63,7 @@ ScottFree used a repeatable test seed. The TRS-80 random sequence was independen
 The [library test](../../scott-adams/wasm/check-library.mjs) compared 194 pairs of frames for all 18 entries, running the same Wasm in a Node server and in Chrome using IndexedDB. All matched. It checked entering play, saving, inventory, reconnecting, undoing, redoing, loading, the four commands above and restarting. The browser-local run made no game API requests. The two early endings were 11 after inventory and 14A after N. The opening layouts also fit 390 × 800 and 1280 × 800 viewports.
 
 This verifies short routes, save controls and presentation. Complete solutions, long games, arbitrary DATs and native save interchange remain untested. The disk comparison requires separate emulator tooling and is independent of the repeatable UAI check.
+
+## Cross-runtime walkthroughs
+
+An independent offline run completed all 18 games in the 1997 set through [the UAI adapter](../../scott-adams/wasm/README.md). The same compiled interpreter ran under Node and Chrome. All 2,974 paired results and screens matched over 18 starts and 2,956 commands. Each runtime resumed 36 checkpoints from the other. The runs used the fixed test seed of 99 and a 64 × 24 display. This checks consistency of the port across hosts. It does not establish exact behavior on a physical TRS-80. The game data and solution routes stayed outside the repository.

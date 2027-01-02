@@ -4,7 +4,8 @@
 #include <stdarg.h>
 #define sleep(a) ((void)0)
 #define endwin() ((void)0)
-#define wrefresh(w) ((void)0)
+static int room_drawn;
+#define wrefresh(w) do { if((w)==&upper)room_drawn=1; } while(0)
 #define getyx(w,row,col) ((row)=(w)->y,(col)=(w)->x)
 #define mvwaddch(w,y,x,ch) (wmove(w,y,x)==0?waddch(w,ch):-1)
 static char cmd[128],below[8192];

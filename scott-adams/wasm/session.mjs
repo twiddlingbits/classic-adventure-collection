@@ -1,10 +1,21 @@
 // Use only reviewed text DATs. Each position gets an isolated Wasm instance.
 import {dat} from '../oracle/relay.mjs'
 import {parseDat} from '../dat.mjs'
-const columns=64, lines=24, cells=columns*lines
+const columns=64, lines=24, cells=columns*lines, upperRows=11
 function display({grid,cursor,ended}){
   const rows=Array.from({length:lines},(_,i)=>grid.slice(i*columns,(i+1)*columns))
   return {columns,rows,...(ended?{}:{cursor:{row:Math.floor(cursor/columns),column:cursor%columns}})}
+}
+// A plain terminal reads reply parts. Reuse the exact curses output without
+// repeating a static upper window or the prompt drawn by the host.
+function prompt({grid,cursor,ended}){
+  return ended?'':grid.slice(cursor-cursor%columns,cursor)
+}
+function transcript(state,drawn,reply=''){
+  const upper=drawn?display(state).rows.slice(0,upperRows).map(row=>row.trimEnd()).join('\n').trimEnd():''
+  const suffix=prompt(state)
+  const lower=(suffix && reply.endsWith(suffix)?reply.slice(0,-suffix.length):reply).trim()
+  return [upper,lower].filter(Boolean).map(text=>({type:'text',text}))
 }
 const encode=new TextEncoder(), decode=new TextDecoder()
 export function createRelay(module){
@@ -62,7 +73,7 @@ function session(module,bytes,gameId,title,digest,edition=''){
       const advanced=!!e.accepted()
       const grid=decode.decode(mem().subarray(e.grid(),e.grid()+cells))
       current={fields:Array.from(fields()),grid,cursor:e.cursor(),ended,turn:(cp?.turn??0)+Number(advanced)}
-      return {parts:[{type:'text',text:reply.trim()}],status:ended?'ended':advanced||text===undefined?'ok':'unknown',
+      return {parts:transcript(current,e.roomDrawn(),reply),status:ended?'ended':advanced||text===undefined?'ok':'unknown',
               ...(text===undefined?{}:{turnsSpent:Number(advanced),createsUndoPoint:advanced})}
     }
   }
@@ -78,7 +89,7 @@ function session(module,bytes,gameId,title,digest,edition=''){
       if(!current)return {title,screen:'ready',input:{kind:'none'}}
       return {title,screen:current.ended?'end':'play',turn:current.turn,
               fixedScreen:display(current),
-              input:current.ended?{kind:'none'}:{kind:'line',literal:true}}
+              input:current.ended?{kind:'none'}:{kind:'line',prompt:prompt(current)}}
     },
     snapshot(){
       if(!current)throw Error('No position')
@@ -98,11 +109,11 @@ function session(module,bytes,gameId,title,digest,edition=''){
          s.fields[7]<0 || s.fields[7]>4096 ||
          !Array.from({length:16},(_,i)=>s.fields[9+i*3]).every(room) ||
          typeof s.grid!=='string'||s.grid.length!==cells||/[^ -~]/.test(s.grid)||
-         !Number.isInteger(s.cursor)||s.cursor<11*columns||s.cursor>=cells||
+         !Number.isInteger(s.cursor)||s.cursor<upperRows*columns||s.cursor>=cells||
          typeof s.ended!=='boolean' ||
          s.turn<0)throw Error('Invalid checkpoint')
       current=structuredClone(s)
-      return {status:s.ended?'ended':'ok',parts:[]}
+      return {status:s.ended?'ended':'ok',parts:transcript(current,true)}
     }
   }
 }

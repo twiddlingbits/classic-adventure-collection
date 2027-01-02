@@ -7,6 +7,7 @@ API(cursor) int cursor(void){return (TopHeight+Bottom->y)*COLS+Bottom->x;}
 API(resume) void resume(int at){
  if(wmove(Bottom,at/COLS-TopHeight,at%COLS)<0)halt(7);
 }
+API(roomDrawn) int roomDrawn(void){return room_drawn;}
 API(accepted) int accepted(void){return advanced;}
 API(bytes) void* bytes(void){return data;}
 API(request) void* request(void){return cmd;}
