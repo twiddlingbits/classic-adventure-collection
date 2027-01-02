@@ -38,6 +38,28 @@ function file(root,path,limit=4*1024*1024){
   return readFileSync(from)
 }
 
+// First releases of the games in the 1997 collection. Sources in research/scott-adams/README.md.
+const publishedYears=new Map([
+  ['adventureland','1978'],
+  ['pirate-adventure','1978'],
+  ['adventureland-sampler-version','1979'],
+  ['secret-mission','1979'],
+  ['voodoo-castle','1979'],
+  ['the-count','1979'],
+  ['strange-odyssey','1979'],
+  ['mystery-fun-house','1979'],
+  ['pyramid-of-doom','1979'],
+  ['ghost-town','1980'],
+  ['savage-island-part-i','1980'],
+  ['savage-island-part-ii','1981'],
+  ['the-golden-voyage','1981'],
+  ['sorcerer-of-claymorgue-castle','1983'],
+  ['return-to-pirates-isle','1984'],
+  ['buckaroo-banzai','1984'],
+  ['the-hulk','1984'],
+  ['spiderman','1984']
+])
+
 export function assemble(directory){
   const result=new Map()
   const listings=Object.create(null),exports={},seen=new Set()
@@ -83,6 +105,8 @@ export function assemble(directory){
       else assert.ok(typeof listing.entry==='string'&&/^[a-z0-9][a-z0-9_-]{0,80}\.dat$/i.test(listing.entry)&&
         !reserved.test(listing.entry),'Expected a DAT basename')
       listings[selector]='./'+family+'/'+path
+      if(!cave&&listing.edition==='shareware'&&publishedYears.has(listing.id))
+        listing.published=publishedYears.get(listing.id)
       add(family+'/'+path,json({...listing,engine}))
       const resources=cave?[listing.entry,'text.dat','opening.json']:[listing.entry]
       if(cave||existsSync(join(root,folder,'cover.webp')))resources.push('cover.webp')

@@ -18,6 +18,19 @@ The target is a portable player for the text adventure data format. Start with o
 | [ScottFree](https://www.ifarchive.org/indexes/if-archive/scott-adams/interpreters/scottfree/) | Existing implementations of the format. | Cross-check rules, display changes and command handling. |
 | [Scott Adams Adventure Compiler manual](https://www.miketaylor.org.uk/tech/advent/sac/Manual.html) | Authoring concepts including vocabulary, conditions and actions. | Use small original test scenarios to isolate rule behavior. |
 
+## Original publication years
+
+Each listing's `published` year describes the first known release of the game. The sampler has its own date. Some titles circulated before Adventure International used its own imprint. The 1997 collection keeps its own `updated` year and edition identity.
+
+| Year | Games and sources |
+| --- | --- |
+| 1978 | [Adventureland](https://www.mobygames.com/game/9818/adventureland/) and [Pirate Adventure](https://www.ifwiki.org/Pirate_Adventure). The [first known magazine ad for Pirate Adventure](https://bbcmicro.co.uk/game.php?id=1629) appeared in an issue dated February 1979. |
+| 1979 | [Adventureland sampler](https://adventure.if-legends.org/Adventure_International/Classic.html) and [six new games](https://www.filfre.net/2011/07/a-busy-1979/), including Secret Mission (originally Mission Impossible), Voodoo Castle, The Count, Strange Odyssey, Mystery Fun House and Pyramid of Doom. |
+| 1980 | [Ghost Town and Savage Island, Part I](https://www.filfre.net/2011/08/a-busy-1980/). |
+| 1981 | [Savage Island, Part II and The Golden Voyage](https://www.filfre.net/2012/08/saga/). |
+| 1983 | [Sorcerer of Claymorgue Castle](https://www.lcurtisboyle.com/nitros9/adventure13_thesorcererofclaymorgue.html). A [November 1983 advertisement](https://bbcmicro.co.uk/game.php?id=1733) predates the 1984 BBC Micro version. |
+| 1984 | [Return to Pirate's Isle](https://4apedia.com/index.php?title=Return_to_Pirate%27s_Isle), [Buckaroo Banzai](https://www.mobygames.com/game/22352/the-adventures-of-buckaroo-banzai-across-the-eighth-dimension/) and [both Questprobe games, The Hulk and Spider-Man](https://ifdb.org/search?searchfor=series%3AQuestprobe). For Return to Pirate's Isle, the [TI cartridge record](https://www.videogamehouse.net/gamemain/cartsnr/rpiratesisle/) dates release to early 1984, although [MobyGames lists 1983](https://www.mobygames.com/game/29339/return-to-pirates-isle/). |
+
 ## The 1997 shareware release
 
 The [collection README, version 2.2](https://unbox.ifarchive.org/0d0llaky8n/0readme.txt) is the primary source for the release, versions and original platforms. If that viewer link changes, open [AdamsGames.zip in the IF Archive](https://www.ifarchive.org/indexes/if-archive/scott-adams/games/scottfree/), choose **View contents** and select **0readme.txt**. The November 24, 1997 entry documents the change to shareware. The archive is dated December 3.
