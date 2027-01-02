@@ -10,9 +10,11 @@
     "build:cave": "node experiments/cave-8086/setup.mjs && node stage.mjs",
     "verify:cave": "node experiments/cave-8086/verify.mjs",
     "stage": "node stage.mjs",
+    "build:browser": "node offline/build-engine.mjs",
+    "pack:game": "npm run build:browser && npm pack ./packages/colossal-cave-1977 --ignore-scripts",
     "offline": "node offline/build.mjs",
     "test:offline": "npm run offline && node offline/check.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "npm run build:browser && node --test tests/*.test.mjs",
     "play": "node play.mjs"
   },
   "devDependencies": {

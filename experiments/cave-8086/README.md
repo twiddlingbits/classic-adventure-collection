@@ -42,7 +42,7 @@ The [setup script](setup.mjs) downloads only missing inputs. It checks each file
 | `watcom.exe` | [Open Watcom F77 Windows x64, 2026-12-05 build](https://github.com/open-watcom/open-watcom-v2/releases/tag/2026-12-05-Build) |
 | `cpu8086.mjs` | [Dao Hai Nam’s CPU8086.js](https://github.com/daohainam/emulator-8086-js/blob/e2a2a8d256da9da899f3023e8f36fc6edeaa95bb/src/CPU8086.js) at `e2a2a8d`, unchanged bytes with a local ESM extension |
 
-One pinned CPU file suffices. A fork would add the upstream assembler, debugger and web application, which this integration does not use. No redistribution license was apparent for the CPU. Review the CPU, game, data and linked runtime before distributing an archive or offline player. Keep these files out of Git.
+One pinned CPU file suffices. A fork would add the upstream assembler, debugger and web application, which this integration does not use. Keep these inputs out of Git. See the [package contents and component notices](../../docs/colossal-cave/distribution.md) for the reviewed build.
 
 To work offline, populate the four cache paths in advance. Alternatively, for a manual build set `WATCOM` to an extracted toolchain containing `binnt64` and `lib286`, set `CAVE_CPU` to the matching local module and run `node experiments/cave-8086/build.mjs path/to/adv_crowther.zip path/to/adv350-pdp10.tar.gz`, then `node stage.mjs`. The manual path never downloads files. It trusts your installed compiler and verifies the other three inputs.
 

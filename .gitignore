@@ -1,4 +1,5 @@
 node_modules/
+packages/colossal-cave-1977/browser/
 *.tgz
 packages/colossal-cave-1977/runtime/
 packages/colossal-cave-1977/games/*/cave.exe

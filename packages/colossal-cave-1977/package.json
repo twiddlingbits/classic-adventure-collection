@@ -1,11 +1,11 @@
 {
   "name":"colossal-cave-1977",
-  "version":"0.1.0-experimental.6",
+  "version":"0.1.0-experimental.7",
   "private":true,
   "type":"module",
-  "files":["*.mjs","runtime/cpu8086.mjs","games/{march-31,woods-350}/{listing.json,cover.webp,cave.exe,text.dat,opening.json}"],
+  "files":["*.mjs","browser/engine.mjs","runtime/cpu8086.mjs","games/{march-31,woods-350}/{listing.json,cover.webp,cave.exe,text.dat,opening.json}"],
   "imports":{"#codec":{"browser":"./browser-codec.mjs","default":"./codec.mjs"}},
-  "exports":{"./engine":"./engine.mjs"},
+  "exports":{"./engine":{"browser":"./browser/engine.mjs","default":"./engine.mjs"}},
   "uai":{
     "engine":"./engine",
     "extensions":[],

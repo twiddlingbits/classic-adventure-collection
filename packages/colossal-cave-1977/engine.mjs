@@ -1,7 +1,7 @@
 import {machine} from './dos.mjs'
 
 export const engine={
-  id:'colossal-cave-1977',apiVersion:1,version:'0.1.0-experimental.3',
+  id:'colossal-cave-1977/engine',apiVersion:1,version:'0.1.0-experimental.7',
   async createSession(source){
     const [program,text,opening]=await Promise.all([source.entry,'text.dat','opening.json'].map(name=>source.read(name)))
     const {save,welcome}=JSON.parse(new TextDecoder().decode(opening))

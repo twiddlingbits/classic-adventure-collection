@@ -38,6 +38,10 @@ Useful starting points include [Microsoft's Zork source release](https://opensou
 
 ## 4. Playing in the browser
 
+Both editions must run in Node.js and directly in a browser. Keep one UAI engine identity, one set of game files and one checkpoint format for each edition. The default export serves the terminal and server. The browser condition selects a standalone module that needs no Node.js services. Leave command input and storage to the host. No move should require a game server after the browser has loaded its resources.
+
+Run the same public walkthroughs against Node.js and a real browser. Check original prompts, command results, named saves, restore, undo, redo and restart. Verify checkpoint transfers in both directions and keep saves separate by edition.
+
 Every published game executes on the player's device. Starting a game downloads the selected edition and the runtime it needs. Playing a move requires no server process, AI call, account or third-party game service. A loaded game must remain playable if the connection drops.
 
 Use one consistent player on Take a Lantern and in the standalone collection. The interface should feel familiar when moving between games while respecting the original interaction.

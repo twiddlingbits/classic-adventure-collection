@@ -41,9 +41,9 @@ The [26-input regression route](experiments/cave-8086/verify.mjs#L17) was writte
 
 Run `npm run offline` after staging to produce two self-contained files, `.local/offline/march-31.html` and `.local/offline/woods-350.html`. Open either directly in Chrome or Edge. The current checkpoint survives reloads within one tab. Undo and Redo start fresh on reload. Restart returns to the instructions question. A browser that blocks session storage can still play without reload recovery.
 
-Run `npm run test:offline` for the real-browser test. It uses Chrome or Edge on Windows. Set `CHROME_PATH` to a compatible executable elsewhere. The test disables the network, checks the original’s one-byte pause and five treasures, then plays through the expansion to 350/350 and reloads the ending. The builds remain local pending distribution review.
+Run `npm run test:offline` for the real-browser test. It uses Chrome or Edge on Windows. Set `CHROME_PATH` to a compatible executable elsewhere. The test disables the network, checks the original’s one-byte pause and five treasures, then plays through the expansion to 350/350 and reloads the ending.
 
-The local staging script copies only derived resources from this repository’s experiment and prints checksums. Guest executables, data and CPU code are ignored pending distribution review. The collection has no public release. See [preservation and release requirements](REQUIREMENTS.md).
+The staging script copies the playable resources and prints checksums. Keep the guest executables, data and CPU code out of Git. See the [Node and browser builds and component notices](docs/colossal-cave/distribution.md) and the [preservation and release requirements](REQUIREMENTS.md).
 
 ## Cover illustration
 
